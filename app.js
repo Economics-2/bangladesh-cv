@@ -277,6 +277,12 @@ function applyLens() {
   }
   document.querySelectorAll(".lens-btn").forEach((b) =>
     b.classList.toggle("active", b.dataset.lens === currentLens));
+  // মোবাইলে লেন্স স্ট্রিপ স্লাইড হয় — সক্রিয় লেন্সটি দৃশ্যমান জায়গায় নিয়ে আসা
+  const lensWrapEl = document.getElementById("lensButtons");
+  const activeLensBtn = lensWrapEl && lensWrapEl.querySelector(".lens-btn.active");
+  if (activeLensBtn && lensWrapEl.scrollWidth > lensWrapEl.clientWidth) {
+    activeLensBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
   renderRanking();
 }
 

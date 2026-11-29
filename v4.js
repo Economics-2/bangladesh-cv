@@ -296,10 +296,15 @@ function initInstall() {
   const btn = document.getElementById("installBtn");
   const hint = document.getElementById("installHint");
   const closeBtn = document.getElementById("installClose");
+  const topBtn = document.getElementById("installTopBtn");
   if (!banner) return;
   banner.hidden = true; // নিরাপত্তা: শুরুতে সবসময় লুকানো থাকবে
   const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
-  if (standalone || installSuppressed()) return;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const installed = standalone || !!installStorageGet(INSTALL_DONE_KEY);
+  // হেডারের স্থায়ী ইনস্টল বাটন — অ্যাপ ইনস্টল হয়ে গেলে লুকানো থাকবে
+  if (topBtn && installed) topBtn.hidden = true;
+  if (standalone) return;
 
   let autoHideTimer = null;
   let shownThisSession = false;
@@ -312,36 +317,53 @@ function initInstall() {
     hideBanner();
     installStorageSet(INSTALL_DISMISS_KEY, String(Date.now()));
   }
-  function showBanner() {
-    if (shownThisSession || installSuppressed()) return;
+  function showBanner(force) {
+    if (!force && (shownThisSession || installSuppressed())) return;
     shownThisSession = true;
     banner.hidden = false;
+    if (autoHideTimer) clearTimeout(autoHideTimer);
     autoHideTimer = setTimeout(hideBanner, INSTALL_AUTOHIDE_MS);
   }
-
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault();
-    deferredInstall = e;
-    setTimeout(showBanner, 2500);
-  });
-  if (isIOS) {
-    btn.hidden = true;
-    hint.textContent = "Safari-তে শেয়ার বাটন (⬆️) → “হোম স্ক্রিনে যোগ করুন” চাপলেই অ্যাপ ইনস্টল হবে, অফলাইনেও চলবে।";
-    setTimeout(showBanner, 4000);
+  function setBannerMode() {
+    if (isIOS) {
+      btn.hidden = true;
+      hint.textContent = "Safari-তে শেয়ার বাটন (⬆️) → “হোম স্ক্রিনে যোগ করুন” চাপলেই অ্যাপ ইনস্টল হবে, অফলাইনেও চলবে।";
+    } else if (deferredInstall) {
+      btn.hidden = false;
+      hint.textContent = "হোম স্ক্রিনে যোগ করলে অফলাইনেও চলবে।";
+    } else {
+      btn.hidden = true;
+      hint.textContent = "ব্রাউজারের মেনু (⋮) থেকে “অ্যাপ ইনস্টল করুন” বা “হোম স্ক্রিনে যোগ করুন” বেছে নিন — অফলাইনেও চলবে।";
+    }
   }
-  btn.addEventListener("click", async () => {
-    if (!deferredInstall) { dismissBanner(); return; }
+  async function promptInstall() {
+    if (!deferredInstall) { setBannerMode(); showBanner(true); return; }
     const ev = deferredInstall;
     deferredInstall = null;
     try {
       ev.prompt();
       const choice = await ev.userChoice;
-      if (choice && choice.outcome === "accepted") installStorageSet(INSTALL_DONE_KEY, "1");
-      else installStorageSet(INSTALL_DISMISS_KEY, String(Date.now()));
+      if (choice && choice.outcome === "accepted") {
+        installStorageSet(INSTALL_DONE_KEY, "1");
+        if (topBtn) topBtn.hidden = true;
+      } else installStorageSet(INSTALL_DISMISS_KEY, String(Date.now()));
     } catch (e) {}
     hideBanner();
+  }
+
+  // ইনস্টল প্রম্পট সবসময় ধরে রাখা হয় (ব্যানার snooze থাকলেও হেডার বাটন কাজ করবে)
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    setBannerMode();
+    setTimeout(() => showBanner(false), 2500);
   });
+  if (isIOS) {
+    setBannerMode();
+    setTimeout(() => showBanner(false), 4000);
+  }
+  btn.addEventListener("click", promptInstall);
+  if (topBtn) topBtn.addEventListener("click", promptInstall);
   if (closeBtn) closeBtn.addEventListener("click", dismissBanner);
   // ব্যানারের বাইরে যেকোনো জায়গায় ট্যাপ করলেই লুকিয়ে যাবে — ম্যাপ কখনো আটকাবে না
   document.addEventListener("pointerdown", (e) => {
@@ -349,6 +371,7 @@ function initInstall() {
   });
   window.addEventListener("appinstalled", () => {
     installStorageSet(INSTALL_DONE_KEY, "1");
+    if (topBtn) topBtn.hidden = true;
     hideBanner();
   });
 }

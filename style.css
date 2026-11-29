@@ -332,6 +332,8 @@ body {
 .top-btn { font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--text);
   background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 14px; }
 .top-btn:hover { border-color: var(--gold); }
+.install-top-btn { background: linear-gradient(180deg, var(--gold-light), var(--gold)); color: #1a1405; border-color: var(--gold); }
+.install-top-btn:hover { filter: brightness(1.07); }
 
 /* স্তর টগল */
 .layer-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
@@ -573,6 +575,20 @@ body.light .zoom-ctl button { background: rgba(255,255,255,.92); }
   .top-stats { width: 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
   .stat-chip { flex: none; }
   .controls { padding: 10px 12px 2px; }
+  /* লেন্স স্ট্রিপ — মোবাইলে ডানে-বায়ে সোয়াইপ করে স্লাইড হবে */
+  .lens-group { flex-wrap: nowrap; align-items: center; }
+  .lens-label { flex: none; }
+  #lensButtons {
+    flex: 1; min-width: 0; flex-wrap: nowrap; overflow-x: auto;
+    scroll-snap-type: x proximity; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch; padding: 2px 2px 6px;
+  }
+  #lensButtons::-webkit-scrollbar { display: none; }
+  .lens-btn { flex: none; scroll-snap-align: start; white-space: nowrap; }
+  /* স্তর (লেয়ার) সারিও মোবাইলে স্লাইড হবে */
+  .layer-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .layer-row::-webkit-scrollbar { display: none; }
+  .layer-row .layer-chk, .layer-row .layer-note { flex: none; white-space: nowrap; }
   .lens-btn { padding: 10px 16px; font-size: 14px; min-height: 44px; }
   #searchBox, #divisionFilter, #resetBtn, .panel-card select, .panel-card input[type="search"],
   #upazilaSearch, .explorer-controls input { font-size: 16px; min-height: 46px; }
