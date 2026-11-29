@@ -546,17 +546,41 @@ const BUILDINGS = {
   factory: { name: "কারখানা", icon: "🏭", cost: 30, desc: "প্রতি টার্নে +৩ সোনা, +২ উৎপাদন" },
   university: { name: "বিশ্ববিদ্যালয়", icon: "🎓", cost: 40, desc: "প্রতি টার্নে +৪ বিজ্ঞান" },
   irrigation: { name: "সেচ প্রকল্প", icon: "🚜", cost: 25, desc: "প্রতি টার্নে +৪ খাদ্য" },
-  embankment: { name: "বাঁধ", icon: "🧱", cost: 35, desc: "বন্যার ক্ষতি ৭০% কমায়" },
+  embankment: { name: "বাঁধ", icon: "🧱", cost: 35, desc: "বন্যা ও ঘূর্ণিঝড়ের ক্ষতি ৭০% কমায়" },
 };
+/* v3: গেমের বিস্ময় (একবারই বানানো যায়) */
+const GAME_WONDERS = {
+  bridge: { name: "মহাসেতু", icon: "🌉", cost: 120, desc: "প্রতি টার্নে +৬ সোনা (বাণিজ্য বোনাস দ্বিগুণ)", gold: 6, sci: 0, food: 0 },
+  port: { name: "সমুদ্রবন্দর", icon: "🚢", cost: 150, desc: "প্রতি টার্নে +৮ সোনা", gold: 8, sci: 0, food: 0 },
+  megaUni: { name: "মহাবিশ্ববিদ্যালয়", icon: "🏛️", cost: 140, desc: "প্রতি টার্নে +৮ বিজ্ঞান", gold: 0, sci: 8, food: 0 },
+  granary: { name: "জাতীয় শস্যভান্ডার", icon: "🌾", cost: 110, desc: "প্রতি টার্নে +৭ খাদ্য", gold: 0, sci: 0, food: 7 },
+};
+/* v3: বাণিজ্য রুট বোনাস — প্রতিবেশী ও উপকূলের ভিত্তিতে */
+function tradeBonus(d) {
+  let b = (d.neighbors || []).length >= 6 ? 2 : (d.neighbors || []).length >= 4 ? 1 : 0;
+  if (d.geoCat === "উপকূল ও দ্বীপ") b += 1;
+  return b;
+}
+/* v3: জয়ের শর্ত */
+const VICTORIES = [
+  { key: "economic", name: "অর্থনৈতিক জয়", icon: "🪙", desc: "সোনা ≥ ২৫০", check: (g) => g.gold >= 250 },
+  { key: "science", name: "বিজ্ঞান জয়", icon: "🔬", desc: "বিজ্ঞান ≥ ২০০", check: (g) => g.sci >= 200 },
+  { key: "culture", name: "সংস্কৃতি জয়", icon: "✨", desc: "২টি বিস্ময় নির্মাণ", check: (g) => g.wonders.length >= 2 },
+  { key: "foodsec", name: "খাদ্য নিরাপত্তা জয়", icon: "🌾", desc: "খাদ্য ≥ ২৫০", check: (g) => g.food >= 250 },
+];
 let game = null;
 function gameYields() {
   const base = yields(game.district);
   const b = game.buildings;
+  const tb = tradeBonus(game.district) * (game.wonders.includes("bridge") ? 2 : 1);
+  const wb = { gold: 0, sci: 0, food: 0 };
+  game.wonders.forEach((k) => { wb.gold += GAME_WONDERS[k].gold; wb.sci += GAME_WONDERS[k].sci; wb.food += GAME_WONDERS[k].food; });
   return {
-    gold: base.gold + b.factory * 3,
-    food: base.food + b.irrigation * 4,
+    gold: base.gold + b.factory * 3 + tb + wb.gold,
+    food: base.food + b.irrigation * 4 + wb.food,
     prod: base.prod + b.factory * 2,
-    sci: base.sci + b.university * 4,
+    sci: base.sci + b.university * 4 + wb.sci,
+    trade: tb,
   };
 }
 function startGame() {
@@ -566,7 +590,8 @@ function startGame() {
     district: d, turn: 1, maxTurn: 20,
     gold: 20, food: 20, sci: 0, prod: 0,
     buildings: { factory: 0, university: 0, irrigation: 0, embankment: 0 },
-    log: ["🏛️ " + d.bn + " রাজধানী হিসেবে প্রতিষ্ঠিত! " + d.geoIcon + " " + d.geoType + " অঞ্চল।"],
+    wonders: [],
+    log: ["🏛️ " + d.bn + " রাজধানী হিসেবে প্রতিষ্ঠিত! " + d.geoIcon + " " + d.geoType + " অঞ্চল। বাণিজ্য রুট বোনাস: +" + toBn(tradeBonus(d)) + " 🪙/টার্ন।"],
     over: false,
   };
   renderGame();
@@ -585,14 +610,38 @@ function nextTurn() {
     game.food -= foodLoss; game.gold -= goldLoss;
     game.log.unshift("🌊 বন্যা! ক্ষতি: −" + toBn(foodLoss) + " 🌾, −" + toBn(goldLoss) + " 🪙" + (game.buildings.embankment > 0 ? " (বাঁধ ক্ষতি কমিয়েছে)" : " — বাঁধ বানালে ক্ষতি কমত!"));
   }
+  // v3: এলোমেলো ইভেন্ট
+  const ev = Math.random();
+  if (ev < 0.12) {
+    const loss = Math.min(game.food, Math.round(8 + Math.random() * 12));
+    game.food -= loss;
+    game.log.unshift("☀️ খরা! ফসল ক্ষতিগ্রস্ত: −" + toBn(loss) + " 🌾");
+  } else if (ev < 0.24) {
+    const gain = Math.round(10 + game.district.gold * 2 + Math.random() * 10);
+    game.gold += gain;
+    game.log.unshift("💸 রেমিট্যান্স বুম! প্রবাসীদের পাঠানো অর্থে +" + toBn(gain) + " 🪙");
+  } else if (ev < 0.36) {
+    const gain = Math.round(8 + game.district.rice * 2 + Math.random() * 8);
+    game.food += gain;
+    game.log.unshift("🌾 বাম্পার ফসল! +" + toBn(gain) + " 🌾");
+  } else if (ev < 0.44 && game.district.geoCat === "উপকূল ও দ্বীপ") {
+    let dmg = Math.round(12 + Math.random() * 14);
+    if (game.buildings.embankment > 0) dmg = Math.round(dmg * 0.3);
+    const foodLoss = Math.min(game.food, dmg), goldLoss = Math.min(game.gold, dmg);
+    game.food -= foodLoss; game.gold -= goldLoss;
+    game.log.unshift("🌀 ঘূর্ণিঝড়! উপকূলে আঘাত: −" + toBn(foodLoss) + " 🌾, −" + toBn(goldLoss) + " 🪙" + (game.buildings.embankment > 0 ? " (বাঁধ ক্ষতি কমিয়েছে)" : ""));
+  }
   if (game.turn >= game.maxTurn) {
     game.over = true;
     const bCount = Object.values(game.buildings).reduce((s, v) => s + v, 0);
-    game.score = game.gold + game.food + game.sci * 2 + game.prod + bCount * 25;
-    game.log.unshift("🏁 খেলা শেষ! চূড়ান্ত স্কোর: " + toBn(game.score));
+    game.score = game.gold + game.food + game.sci * 2 + game.prod + bCount * 25 + game.wonders.length * 100;
+    const won = VICTORIES.filter((v) => v.check(game));
+    game.victories = won.map((v) => v.key);
+    game.log.unshift("🏁 খেলা শেষ! চূড়ান্ত স্কোর: " + toBn(game.score) + (won.length ? " · অর্জিত জয়: " + won.map((v) => v.icon + " " + v.name).join(", ") : " · কোনো জয়ের শর্ত পূরণ হয়নি — আবার চেষ্টা করুন!"));
   } else {
     game.turn++;
   }
+  saveGame(true);
   renderGame();
 }
 function buildBuilding(key) {
@@ -602,14 +651,61 @@ function buildBuilding(key) {
   game.gold -= b.cost;
   game.buildings[key]++;
   game.log.unshift(b.icon + " " + b.name + " নির্মিত! (−" + toBn(b.cost) + " 🪙)");
+  saveGame(true);
   renderGame();
+}
+/* v3: বিস্ময় নির্মাণ + সেভ/লোড */
+function buildWonder(key) {
+  if (!game || game.over) return;
+  const w = GAME_WONDERS[key];
+  if (game.wonders.includes(key)) return;
+  if (game.gold < w.cost) { game.log.unshift("⚠️ সোনা যথেষ্ট নয় — " + w.name + " বানাতে " + toBn(w.cost) + " 🪙 লাগবে।"); renderGame(); return; }
+  game.gold -= w.cost;
+  game.wonders.push(key);
+  game.log.unshift("✨ বিস্ময় নির্মিত: " + w.icon + " " + w.name + "! (−" + toBn(w.cost) + " 🪙) " + w.desc);
+  saveGame(true);
+  renderGame();
+}
+function saveGame(silent) {
+  if (!game) return;
+  try {
+    localStorage.setItem("bdciv-game-save", JSON.stringify({
+      district: game.district.name, turn: game.turn, gold: game.gold, food: game.food,
+      sci: game.sci, prod: game.prod, buildings: game.buildings, wonders: game.wonders,
+      log: game.log.slice(0, 8), over: game.over, score: game.score || null, victories: game.victories || [],
+    }));
+    if (!silent) { game.log.unshift("💾 খেলা সেভ হয়েছে।"); renderGame(); }
+  } catch (e) { /* localStorage অনুপলব্ধ হলে চুপচাপ */ }
+}
+function loadGame() {
+  try {
+    const raw = localStorage.getItem("bdciv-game-save");
+    if (!raw) { alert("সেভ করা খেলা পাওয়া যায়নি।"); return; }
+    const s = JSON.parse(raw);
+    const d = byName[s.district];
+    if (!d) { alert("সেভ করা জেলা পাওয়া যায়নি।"); return; }
+    game = {
+      district: d, turn: s.turn, maxTurn: 20, gold: s.gold, food: s.food, sci: s.sci, prod: s.prod,
+      buildings: s.buildings, wonders: s.wonders || [], log: s.log || [], over: !!s.over,
+      score: s.score, victories: s.victories || [],
+    };
+    document.getElementById("gameDistrict").value = d.name;
+    renderGame();
+  } catch (e) { alert("সেভ লোড করা যায়নি।"); }
 }
 function renderGame() {
   const el = document.getElementById("gameArea");
   if (!game) { el.innerHTML = ""; return; }
   const d = game.district, y = gameYields();
   const bCount = Object.values(game.buildings).reduce((s, v) => s + v, 0);
-  const scoreNow = game.gold + game.food + game.sci * 2 + game.prod + bCount * 25;
+  const scoreNow = game.gold + game.food + game.sci * 2 + game.prod + bCount * 25 + game.wonders.length * 100;
+  const vicChips = '<div class="victory-row">' + VICTORIES.map((v) =>
+    '<span class="victory-chip' + (v.check(game) ? " done" : "") + '">' + v.icon + " " + v.name + " (" + v.desc + ")</span>").join("") + "</div>";
+  const wonderBtns = '<div class="wonder-row">' + Object.entries(GAME_WONDERS).map(([k, w]) => {
+    const built = game.wonders.includes(k);
+    return '<button type="button" class="wonder-btn' + (built ? " built" : "") + '" data-w="' + k + '"' + (built || game.gold < w.cost ? " disabled" : "") + ">" +
+      w.icon + " " + w.name + (built ? " ✅" : "") + "<small>" + toBn(w.cost) + " 🪙 · " + w.desc + "</small></button>";
+  }).join("") + "</div>";
   el.innerHTML =
     '<div class="game-head"><div><h3>' + d.geoIcon + " " + d.bn + ' সভ্যতা</h3><div class="en">' + d.type + " · " + d.geoType + " · বন্যা ঝুঁকি " + fmtScore(d.flood) + "</div></div>" +
     '<div class="turn-badge">টার্ন ' + toBn(Math.min(game.turn, game.maxTurn)) + " / " + toBn(game.maxTurn) + "</div></div>" +
@@ -619,16 +715,23 @@ function renderGame() {
     '<span class="res">🔬 বিজ্ঞান <b>' + toBn(game.sci) + '</b><small>+' + toBn(y.sci) + "/টার্ন</small></span>" +
     '<span class="res">⚙️ উৎপাদন <b>' + toBn(game.prod) + '</b><small>+' + toBn(y.prod) + "/টার্ন</small></span>" +
     '<span class="res score">🏆 স্কোর <b>' + toBn(scoreNow) + "</b></span></div>" +
+    vicChips +
     (game.over
-      ? '<div class="game-over">🏁 ২০ টার্ন শেষ! ' + d.bn + " সভ্যতার চূড়ান্ত স্কোর: <b>" + toBn(game.score) + "</b> — অন্য জেলা দিয়ে আবার খেলুন!</div>"
+      ? '<div class="game-over">🏁 ২০ টার্ন শেষ! ' + d.bn + " সভ্যতার চূড়ান্ত স্কোর: <b>" + toBn(game.score) + "</b>" +
+        ((game.victories && game.victories.length) ? "<br>অর্জিত জয়: " + game.victories.map((k) => { const v = VICTORIES.find((x) => x.key === k); return v ? v.icon + " " + v.name : ""; }).join(", ") : "<br>কোনো জয়ের শর্ত পূরণ হয়নি — অন্য কৌশলে আবার চেষ্টা করুন!") +
+        " — অন্য জেলা দিয়ে আবার খেলুন!</div>"
       : '<div class="build-row">' + Object.entries(BUILDINGS).map(([k, b]) =>
           '<button type="button" class="build-btn" data-b="' + k + '"' + (game.gold < b.cost ? " disabled" : "") + ">" +
           b.icon + " " + b.name + " (" + toBn(game.buildings[k]) + ")<small>" + toBn(b.cost) + " 🪙 · " + b.desc + "</small></button>").join("") +
-        '<button type="button" id="nextTurnBtn" class="next-btn">▶ পরের টার্ন</button></div>') +
+        '<button type="button" id="nextTurnBtn" class="next-btn">▶ পরের টার্ন</button></div>' + wonderBtns +
+        '<div class="save-row"><button type="button" id="gameSaveBtn" class="top-btn">💾 খেলা সেভ করুন</button></div>') +
     '<div class="game-log">' + game.log.slice(0, 8).map((l) => "<div>" + l + "</div>").join("") + "</div>";
   el.querySelectorAll(".build-btn").forEach((btn) => btn.addEventListener("click", () => buildBuilding(btn.dataset.b)));
+  el.querySelectorAll(".wonder-btn").forEach((btn) => btn.addEventListener("click", () => buildWonder(btn.dataset.w)));
   const nt = document.getElementById("nextTurnBtn");
   if (nt) nt.addEventListener("click", nextTurn);
+  const sv = document.getElementById("gameSaveBtn");
+  if (sv) sv.addEventListener("click", () => saveGame(false));
 }
 
 /* ---------- শুরু ---------- */
@@ -706,6 +809,8 @@ function init() {
 
   fillDistrictSelect(document.getElementById("gameDistrict"), "Kishoreganj");
   document.getElementById("gameStart").addEventListener("click", startGame);
+  const gl = document.getElementById("gameLoad");
+  if (gl) gl.addEventListener("click", loadGame);
 
   applyLens();
   selectDistrict("Kishoreganj", false); // ব্যবহারকারীর নিজের জেলা দিয়ে শুরু

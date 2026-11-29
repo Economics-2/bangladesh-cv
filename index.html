@@ -4,8 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র</title>
-<meta name="description" content="বাংলাদেশের ৬৪ জেলার আসল জনশুমারির ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র — ১১টি ডেটা লেন্স, জেলা তুলনা, এক্সপ্লোরার ও সভ্যতা গড়ার গেম।">
+<meta name="description" content="বাংলাদেশের ৬৪ জেলা ও ৪৯৫ উপজেলার আসল ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র — ১১টি ডেটা লেন্স, বিস্ময় ও নদীর স্তর, উপদেষ্টা, জেলা কুইজ ও সভ্যতা গড়ার গেম।">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a1128">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:title" content="বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র">
 <meta property="og:description" content="বাংলাদেশের ৬৪ জেলার আসল ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র — ১১টি লেন্স, তুলনা, এক্সপ্লোরার ও গেম।">
 <meta property="og:image" content="og-banner.svg">
@@ -16,13 +21,18 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="loader" class="loader"><div class="loader-box">🏛️<div class="loader-text">ভূমি জরিপ চলছে…</div><div class="loader-bar"><i></i></div></div></div>
 <header class="topbar">
   <div class="brand">
     <div class="brand-icon">🏛️</div>
     <div>
       <h1>বাংলাদেশ <span class="gold-text">Civ</span></h1>
-      <p class="tagline">আসল ডেটায় গড়া সভ্যতার মানচিত্র — ৬৪ জেলা, ১১ লেন্স, এক গেম</p>
+      <p class="tagline">আসল ডেটায় গড়া সভ্যতার মানচিত্র — ৬৪ জেলা, ৪৯৫ উপজেলা, ১১ লেন্স, এক গেম</p>
     </div>
+  </div>
+  <div class="top-actions">
+    <button id="shareBtn" type="button" class="top-btn" title="বর্তমান জেলা ও লেন্সসহ লিংক কপি করুন">🔗 শেয়ার</button>
+    <button id="themeBtn" type="button" class="top-btn" title="হালকা/গাঢ় থিম বদলান">🌙</button>
   </div>
   <div class="top-stats" id="topStats"></div>
 </header>
@@ -31,6 +41,7 @@
   <button class="tab-btn active" data-tab="map" type="button">🗺️ মানচিত্র</button>
   <button class="tab-btn" data-tab="compare" type="button">⚖️ জেলা তুলনা</button>
   <button class="tab-btn" data-tab="explorer" type="button">🔭 এক্সপ্লোরার</button>
+  <button class="tab-btn" data-tab="quiz" type="button">🧠 জেলা কুইজ</button>
   <button class="tab-btn" data-tab="game" type="button">🎮 সভ্যতা গড়ো</button>
 </nav>
 
@@ -52,6 +63,13 @@
       </div>
       <button id="resetBtn" type="button">রিসেট</button>
     </div>
+    <div class="layer-row" role="group" aria-label="মানচিত্রের স্তর">
+      <span class="lens-label">স্তর:</span>
+      <label class="layer-chk"><input type="checkbox" id="layerWonders"> ✨ বিস্ময় ও দর্শনীয় স্থান</label>
+      <label class="layer-chk"><input type="checkbox" id="layerRivers"> 🌊 নদী</label>
+      <label class="layer-chk"><input type="checkbox" id="layerRoutes"> 🛣️ সড়ক/রেল করিডর</label>
+      <span class="layer-note">(নদী ও করিডর আনুমানিক রেখাচিত্র)</span>
+    </div>
   </section>
 
   <main class="layout">
@@ -71,6 +89,22 @@
     <aside class="side">
       <section class="detail-card" id="detailCard">
         <p class="detail-empty">👈 মানচিত্রে কোনো জেলায় ক্লিক করুন — তার সভ্যতার বিবরণ এখানে আসবে।</p>
+      </section>
+
+      <section class="detail-card" id="wonderCard" hidden></section>
+
+      <section class="detail-card" id="advisorCard" hidden>
+        <h3 class="side-h">🧑‍🏫 উপদেষ্টাদের মতামত</h3>
+        <div id="advisorList"></div>
+      </section>
+
+      <section class="detail-card" id="upazilaCard" hidden>
+        <h3 class="side-h" id="upazilaTitle">উপজেলা মানচিত্র</h3>
+        <svg id="upazilaMap" viewBox="0 0 600 600" role="img" aria-label="উপজেলা মানচিত্র"></svg>
+        <p class="map-note" id="upazilaInfo">উপজেলায় ক্লিক করুন। রং = আয়তন (GIS-হিসাবকৃত ~)।</p>
+        <input type="search" id="upazilaSearch" placeholder="উপজেলা খুঁজুন…" aria-label="উপজেলা খুঁজুন">
+        <div class="upazila-list" id="upazilaList"></div>
+        <p class="map-note">উপজেলা-ভিত্তিক জনসংখ্যা/সাক্ষরতার প্রকাশিত টেবিল এই ডেটাসেটে নেই — উপজেলার জন্য জেলা-স্তরের তথ্যই প্রযোজ্য। সীমানা: BBS/UN OCHA COD-AB (সরলীকৃত)।</p>
       </section>
 
       <section class="rank-card">
@@ -126,25 +160,43 @@
   </section>
 </div>
 
+<!-- ============ QUIZ TAB ============ -->
+<div class="tab-panel" id="panel-quiz" hidden>
+  <section class="panel-card">
+    <h2>🧠 জেলা কুইজ — MH Academy</h2>
+    <p class="game-intro">৬৪ জেলার আসল ডেটা থেকে তৈরি প্রশ্ন — HSC অর্থনীতি ও বাংলাদেশের ভূগোলের জন্য। প্রতিটি কুইজে ১০টি প্রশ্ন, প্রতিটিতে ৪টি অপশন।</p>
+    <div class="game-setup">
+      <label class="layer-chk"><input type="checkbox" id="quizTimer"> ⏱️ প্রতি প্রশ্নে ১৫ সেকেন্ড টাইমার</label>
+      <button id="quizStart" type="button" class="next-btn">▶ কুইজ শুরু করুন</button>
+    </div>
+    <div id="quizArea"></div>
+  </section>
+</div>
+
 <!-- ============ GAME TAB ============ -->
 <div class="tab-panel" id="panel-game" hidden>
   <section class="panel-card">
     <h2>🎮 সভ্যতা গড়ো — ২০ টার্নের খেলা</h2>
-    <p class="game-intro">একটি জেলাকে রাজধানী বেছে নিন। প্রতি টার্নে জেলার আসল ডেটা থেকে সোনা 🪙, খাদ্য 🌾 ও বিজ্ঞান 🔬 আসবে। সোনা খরচ করে ভবন বানান — কারখানা, বিশ্ববিদ্যালয়, সেচ, বাঁধ। বন্যাপ্রবণ জেলায় বন্যার ঝুঁকি বেশি; বাঁধ বানালে ক্ষতি কমে। ২০ টার্ন শেষে স্কোর!</p>
+    <p class="game-intro">একটি জেলাকে রাজধানী বেছে নিন। প্রতি টার্নে জেলার আসল ডেটা থেকে সোনা 🪙, খাদ্য 🌾 ও বিজ্ঞান 🔬 আসবে, সঙ্গে বাণিজ্য রুট বোনাস। সোনা খরচ করে ভবন বানান — কারখানা, বিশ্ববিদ্যালয়, সেচ, বাঁধ; আর বড় সোনা জমিয়ে <b>বিস্ময়</b> (মহাসেতু, সমুদ্রবন্দর, মহাবিশ্ববিদ্যালয়, শস্যভান্ডার) গড়ুন। বন্যা, খরা, ঘূর্ণিঝড়ের পাশাপাশি রেমিট্যান্স বুম ও বাম্পার ফসলের ইভেন্টও আসবে। ২০ টার্নে জয়ের শর্ত: অর্থনৈতিক (সোনা ≥ ২৫০), বিজ্ঞান (≥ ২০০), সংস্কৃতি (২ বিস্ময়) বা খাদ্য নিরাপত্তা (খাদ্য ≥ ২৫০)। খেলা অটো-সেভ হয় — পরে লোড করে চালিয়ে যেতে পারবেন।</p>
     <div class="game-setup">
       <select id="gameDistrict" aria-label="রাজধানী জেলা বাছুন"></select>
       <button id="gameStart" type="button">🏛️ সভ্যতা শুরু করুন</button>
+      <button id="gameLoad" type="button" class="top-btn">💾 সেভ করা খেলা লোড করুন</button>
     </div>
     <div id="gameArea"></div>
   </section>
 </div>
 
 <footer class="footer">
-  <p>ডেটা: বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS) — জনশুমারি ও গৃহগণনা ২০২২, HIES ২০২২, Poverty Map ২০২২ ও Yearbook of Agricultural Statistics ২০২৫; BDPolicyLab Hazard Atlas (GloFAS); Mapped in Bangladesh গার্মেন্টস জরিপ (BRAC University); UGC বিশ্ববিদ্যালয় তালিকা। <span class="approx-mark">~</span> চিহ্নিত মান আনুমানিক। “সোনা”, বন্যা, ধান ও শিল্প সূচক (১–১০) সম্পাদকীয় প্রক্সি স্কোর — GDP বা সরকারি পরিমাপ নয়। গেমের ইল্ড (সোনা/খাদ্য/উৎপাদন/বিজ্ঞান) এই ডেটা থেকে স্বচ্ছভাবে হিসাবকৃত খেলার সংখ্যা। শিক্ষামূলক প্রোটোটাইপ — MH Academy।</p>
+  <p>ডেটা: বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS) — জনশুমারি ও গৃহগণনা ২০২২, HIES ২০২২, Poverty Map ২০২২ ও Yearbook of Agricultural Statistics ২০২৫; BDPolicyLab Hazard Atlas (GloFAS); Mapped in Bangladesh গার্মেন্টস জরিপ (BRAC University); UGC বিশ্ববিদ্যালয় তালিকা; উপজেলা সীমানা BBS/UN OCHA COD-AB ভিত্তিক (সরলীকৃত, আয়তন GIS-হিসাবকৃত ~)। দর্শনীয় স্থানের অবস্থান ও নদী/করিডরের রেখা আনুমানিক রেখাচিত্র। <span class="approx-mark">~</span> চিহ্নিত মান আনুমানিক। “সোনা”, বন্যা, ধান ও শিল্প সূচক (১–১০) সম্পাদকীয় প্রক্সি স্কোর — GDP বা সরকারি পরিমাপ নয়। গেমের ইল্ড (সোনা/খাদ্য/উৎপাদন/বিজ্ঞান) এই ডেটা থেকে স্বচ্ছভাবে হিসাবকৃত খেলার সংখ্যা। শিক্ষামূলক প্রোটোটাইপ — MH Academy।</p>
 </footer>
+
+<div id="printArea" class="print-area"></div>
 
 <script src="geo.js"></script>
 <script src="data.js"></script>
+<script src="upazila.js"></script>
 <script src="app.js"></script>
+<script src="v3.js"></script>
 </body>
 </html>
