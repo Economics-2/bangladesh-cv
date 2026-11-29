@@ -1,33 +1,113 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র</title>
-<meta name="description" content="বাংলাদেশের ৬৪ জেলা ও ৪৯৫ উপজেলার আসল ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র — ১১টি ডেটা লেন্স, বিস্ময় ও নদীর স্তর, উপদেষ্টা, জেলা কুইজ ও সভ্যতা গড়ার গেম।">
-<link rel="canonical" href="https://bangladesh-civ.vercel.app/">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a1128">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="বাংলাদেশ Civ">
-<link rel="apple-touch-icon" href="favicon.svg">
-<meta property="og:title" content="বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র">
-<meta property="og:description" content="বাংলাদেশের ৬৪ জেলার আসল ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র — ১১টি লেন্স, তুলনা, এক্সপ্লোরার ও গেম।">
-<meta property="og:image" content="https://bangladesh-civ.vercel.app/og-banner.png">
-<meta property="og:url" content="https://bangladesh-civ.vercel.app/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র">
-<meta name="twitter:description" content="৬৪ জেলা, ৪৯৫ উপজেলা, ১১টি ডেটা লেন্স, জেলা কুইজ ও সভ্যতা গড়ার গেম — MH Academy">
-<meta name="twitter:image" content="https://bangladesh-civ.vercel.app/og-banner.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- Primary Meta Tags & SEO -->
+  <title>বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র</title>
+  <meta name="title" content="বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র">
+  <meta name="description" content="বাংলাদেশের ৬৪ জেলা ও ৪৯৫ উপজেলার আসল ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র — ১১টি ডেটা লেন্স, বিস্ময় ও নদীর স্তর, উপদেষ্টা, জেলা কুইজ ও সভ্যতা গড়ার গেম।">
+  <meta name="keywords" content="বাংলাদেশ Civ, Bangladesh Civ, বাংলাদেশের ৬৪ জেলা, ৪৯৫ উপজেলা, ইন্টারঅ্যাক্টিভ মানচিত্র, বাংলাদেশ সাধারণ জ্ঞান কুইজ, সিভিলাইজেশন গেম, MH Academy, বাংলাদেশ ডেটা ভিজ্যুয়ালাইজেশন, জেলার তথ্য">
+  <meta name="author" content="মোঃ মঞ্জিরুল হক — MH Academy">
+  <meta name="publisher" content="MH Academy">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="language" content="Bengali">
+  <meta name="revisit-after" content="7 days">
+  <meta name="rating" content="general">
+  <link rel="canonical" href="https://bangladesh-civ.vercel.app/">
+
+  <!-- PWA & Mobile App Capabilities -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a1128" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0a1128">
+  <meta name="color-scheme" content="dark">
+  <meta name="application-name" content="বাংলাদেশ Civ">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="বাংলাদেশ Civ">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Windows / Microsoft Tiles -->
+  <meta name="msapplication-TileColor" content="#0a1128">
+  <meta name="msapplication-TileImage" content="icon-192.png">
+  <meta name="msapplication-navbutton-color" content="#0a1128">
+
+  <!-- Favicons & Touch Icons (iOS Safari PNG Fallback সহ) -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-192.png">
+  <link rel="mask-icon" href="favicon.svg" color="#f59e0b">
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MH Academy — বাংলাদেশ Civ">
+  <meta property="og:locale" content="bn_BD">
+  <meta property="og:url" content="https://bangladesh-civ.vercel.app/">
+  <meta property="og:title" content="বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র">
+  <meta property="og:description" content="বাংলাদেশের ৬৪ জেলার আসল ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র — ১১টি লেন্স, তুলনা, এক্সপ্লোরার ও গেম।">
+  <meta property="og:image" content="https://bangladesh-civ.vercel.app/og-banner.png">
+  <meta property="og:image:secure_url" content="https://bangladesh-civ.vercel.app/og-banner.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="বাংলাদেশ Civ — ৬৪ জেলা, ৪৯৫ উপজেলা ও ১১টি ডেটা লেন্সের ইন্টার‌্যাক্টিভ মানচিত্র">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://bangladesh-civ.vercel.app/">
+  <meta name="twitter:title" content="বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র">
+  <meta name="twitter:description" content="৬৪ জেলা, ৪৯৫ উপজেলা, ১১টি ডেটা লেন্স, জেলা কুইজ ও সভ্যতা গড়ার গেম — MH Academy">
+  <meta name="twitter:image" content="https://bangladesh-civ.vercel.app/og-banner.png">
+  <meta name="twitter:image:alt" content="বাংলাদেশ Civ ইন্টার‌্যাক্টিভ মানচিত্র ও গেম">
+
+  <!-- Security & Referrer Policy -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Fonts & Performance Optimization -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="preload" href="style.css" as="style">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- JSON-LD Structured Data (Google Rich Results-এর জন্য) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "বাংলাদেশ Civ",
+    "alternateName": "Bangladesh Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র",
+    "url": "https://bangladesh-civ.vercel.app/",
+    "image": "https://bangladesh-civ.vercel.app/og-banner.png",
+    "description": "বাংলাদেশের ৬৪ জেলা ও ৪৯৫ উপজেলার আসল ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র — ১১টি ডেটা লেন্স, বিস্ময় ও নদীর স্তর, উপদেষ্টা, জেলা কুইজ ও সভ্যতা গড়ার গেম।",
+    "applicationCategory": "EducationalApplication, GameApplication",
+    "operatingSystem": "All",
+    "inLanguage": "bn",
+    "browserRequirements": "Requires JavaScript. Requires HTML5.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "BDT"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "মোঃ মঞ্জিরুল হক"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "MH Academy"
+    }
+  }
+  </script>
 </head>
+  
 <body>
 <div id="loader" class="loader"><div class="loader-box">🏛️<div class="loader-text">ভূমি জরিপ চলছে…</div><div class="loader-bar"><i></i></div></div></div>
 <header class="topbar">
