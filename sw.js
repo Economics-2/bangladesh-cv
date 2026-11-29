@@ -1,5 +1,5 @@
-/* বাংলাদেশ Civ — সার্ভিস ওয়ার্কার (অফলাইন ক্যাশ) v4 */
-const CACHE = "bdciv-v4";
+/* বাংলাদেশ Civ — সার্ভিস ওয়ার্কার (অফলাইন ক্যাশ) v5 */
+const CACHE = "bdciv-v5";
 const ASSETS = [
   "./",
   "./index.html",

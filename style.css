@@ -11,6 +11,7 @@
   --accent: #3b82f6;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; padding: 0; }
 body {
   font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
@@ -516,14 +517,17 @@ body.light .zoom-ctl button { background: rgba(255,255,255,.92); }
   background: linear-gradient(180deg, var(--card2), var(--card));
   border: 1px solid var(--gold); border-radius: 16px; padding: 12px 14px;
   box-shadow: 0 10px 28px rgba(0,0,0,.5);
+  animation: ib-in .3s ease;
 }
+@keyframes ib-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .install-banner .ib-text { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
 .install-banner .ib-text span { font-size: 12.5px; color: var(--muted); }
 .install-banner .next-btn { flex: none; padding: 10px 16px; }
 .ib-close {
-  font-family: inherit; font-size: 14px; cursor: pointer; flex: none;
-  background: none; border: 1px solid var(--border); color: var(--muted);
-  border-radius: 50%; width: 32px; height: 32px;
+  font-family: inherit; font-size: 16px; cursor: pointer; flex: none;
+  background: rgba(255,255,255,.06); border: 1px solid var(--border); color: var(--text);
+  border-radius: 50%; width: 40px; height: 40px; line-height: 1;
+  -webkit-tap-highlight-color: transparent;
 }
 @media (min-width: 901px) { .install-banner { left: auto; right: 18px; bottom: 18px; max-width: 460px; } }
 

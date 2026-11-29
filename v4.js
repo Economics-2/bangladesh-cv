@@ -274,36 +274,83 @@ function initZoom() {
 
 /* ================= ৬. PWA ইনস্টল ব্যানার ================= */
 let deferredInstall = null;
+const INSTALL_DISMISS_KEY = "bdciv-install-dismissed";
+const INSTALL_DONE_KEY = "bdciv-installed";
+const INSTALL_SNOOZE_MS = 30 * 24 * 60 * 60 * 1000; // বন্ধ করলে ৩০ দিন আর দেখাবে না
+const INSTALL_AUTOHIDE_MS = 12000; // উপেক্ষা করলে ১২ সেকেন্ডে নিজে থেকে লুকাবে
+
+function installStorageGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+function installStorageSet(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+function installSuppressed() {
+  if (installStorageGet(INSTALL_DONE_KEY)) return true; // ইনস্টল হয়ে গেছে — আর কখনো নয়
+  const v = installStorageGet(INSTALL_DISMISS_KEY);
+  if (!v) return false;
+  if (v === "1") return true; // পুরোনো সংস্করণে বন্ধ করা ছিল — সম্মান করা হলো
+  const t = parseInt(v, 10);
+  return !isNaN(t) && (Date.now() - t) < INSTALL_SNOOZE_MS;
+}
+
 function initInstall() {
   const banner = document.getElementById("installBanner");
   const btn = document.getElementById("installBtn");
   const hint = document.getElementById("installHint");
+  const closeBtn = document.getElementById("installClose");
   if (!banner) return;
+  banner.hidden = true; // নিরাপত্তা: শুরুতে সবসময় লুকানো থাকবে
   const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
-  if (standalone || localStorage.getItem("bdciv-install-dismissed")) return;
+  if (standalone || installSuppressed()) return;
+
+  let autoHideTimer = null;
+  let shownThisSession = false;
+
+  function hideBanner() {
+    banner.hidden = true;
+    if (autoHideTimer) { clearTimeout(autoHideTimer); autoHideTimer = null; }
+  }
+  function dismissBanner() {
+    hideBanner();
+    installStorageSet(INSTALL_DISMISS_KEY, String(Date.now()));
+  }
+  function showBanner() {
+    if (shownThisSession || installSuppressed()) return;
+    shownThisSession = true;
+    banner.hidden = false;
+    autoHideTimer = setTimeout(hideBanner, INSTALL_AUTOHIDE_MS);
+  }
+
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredInstall = e;
-    setTimeout(() => { banner.hidden = false; }, 2500);
+    setTimeout(showBanner, 2500);
   });
   if (isIOS) {
     btn.hidden = true;
     hint.textContent = "Safari-তে শেয়ার বাটন (⬆️) → “হোম স্ক্রিনে যোগ করুন” চাপলেই অ্যাপ ইনস্টল হবে, অফলাইনেও চলবে।";
-    setTimeout(() => { banner.hidden = false; }, 4000);
+    setTimeout(showBanner, 4000);
   }
   btn.addEventListener("click", async () => {
-    if (!deferredInstall) return;
-    deferredInstall.prompt();
-    try { await deferredInstall.userChoice; } catch (e) {}
+    if (!deferredInstall) { dismissBanner(); return; }
+    const ev = deferredInstall;
     deferredInstall = null;
-    banner.hidden = true;
+    try {
+      ev.prompt();
+      const choice = await ev.userChoice;
+      if (choice && choice.outcome === "accepted") installStorageSet(INSTALL_DONE_KEY, "1");
+      else installStorageSet(INSTALL_DISMISS_KEY, String(Date.now()));
+    } catch (e) {}
+    hideBanner();
   });
-  document.getElementById("installClose").addEventListener("click", () => {
-    banner.hidden = true;
-    localStorage.setItem("bdciv-install-dismissed", "1");
+  if (closeBtn) closeBtn.addEventListener("click", dismissBanner);
+  // ব্যানারের বাইরে যেকোনো জায়গায় ট্যাপ করলেই লুকিয়ে যাবে — ম্যাপ কখনো আটকাবে না
+  document.addEventListener("pointerdown", (e) => {
+    if (!banner.hidden && !banner.contains(e.target)) hideBanner();
   });
-  window.addEventListener("appinstalled", () => { banner.hidden = true; });
+  window.addEventListener("appinstalled", () => {
+    installStorageSet(INSTALL_DONE_KEY, "1");
+    hideBanner();
+  });
 }
 
 /* ================= ৭. আজকের জেলা ================= */
