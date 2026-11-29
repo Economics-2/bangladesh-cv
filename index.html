@@ -2,19 +2,27 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র</title>
 <meta name="description" content="বাংলাদেশের ৬৪ জেলা ও ৪৯৫ উপজেলার আসল ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র — ১১টি ডেটা লেন্স, বিস্ময় ও নদীর স্তর, উপদেষ্টা, জেলা কুইজ ও সভ্যতা গড়ার গেম।">
+<link rel="canonical" href="https://bangladesh-civ.vercel.app/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0a1128">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="বাংলাদেশ Civ">
+<link rel="apple-touch-icon" href="favicon.svg">
 <meta property="og:title" content="বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র">
 <meta property="og:description" content="বাংলাদেশের ৬৪ জেলার আসল ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র — ১১টি লেন্স, তুলনা, এক্সপ্লোরার ও গেম।">
-<meta property="og:image" content="og-banner.svg">
+<meta property="og:image" content="https://bangladesh-civ.vercel.app/og-banner.svg">
+<meta property="og:url" content="https://bangladesh-civ.vercel.app/">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র">
+<meta name="twitter:description" content="৬৪ জেলা, ৪৯৫ উপজেলা, ১১টি ডেটা লেন্স, জেলা কুইজ ও সভ্যতা গড়ার গেম — MH Academy">
+<meta name="twitter:image" content="https://bangladesh-civ.vercel.app/og-banner.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
@@ -47,6 +55,7 @@
 
 <!-- ============ MAP TAB ============ -->
 <div class="tab-panel" id="panel-map">
+  <section class="dotd-card" id="dotdCard" hidden></section>
   <section class="controls">
     <div class="lens-group" role="tablist" aria-label="ডেটা লেন্স">
       <span class="lens-label">লেন্স:</span>
@@ -81,6 +90,11 @@
       <div class="map-wrap">
         <svg id="map" viewBox="0 0 900 1270" role="img" aria-label="বাংলাদেশের জেলা মানচিত্র"></svg>
         <svg id="hexmap" viewBox="0 0 900 1270" role="img" aria-label="হেক্স গ্রিড মানচিত্র" hidden></svg>
+        <div class="zoom-ctl" role="group" aria-label="মানচিত্র জুম">
+          <button type="button" id="zoomIn" aria-label="জুম ইন">＋</button>
+          <button type="button" id="zoomOut" aria-label="জুম আউট">－</button>
+          <button type="button" id="zoomReset" aria-label="জুম রিসেট">⌂</button>
+        </div>
         <div class="tooltip" id="tooltip" hidden></div>
       </div>
       <p class="map-note" id="mapNote">মানচিত্র: BBS জেলা সীমানা (সরলীকৃত)। জেলায় ক্লিক করলে বিস্তারিত দেখা যাবে।</p>
@@ -170,6 +184,11 @@
       <button id="quizStart" type="button" class="next-btn">▶ কুইজ শুরু করুন</button>
     </div>
     <div id="quizArea"></div>
+    <div id="quizBoard"></div>
+    <hr class="panel-sep">
+    <h2>🃏 HSC ফ্ল্যাশকার্ড — দ্রুত তথ্য</h2>
+    <p class="game-intro">পরীক্ষার আগে ঝটপট রিভিশন: কার্ডে ট্যাপ করলে উত্তর উল্টে যাবে। সব তথ্য এই অ্যাপের ডেটা থেকেই তৈরি।</p>
+    <div id="flashArea"></div>
   </section>
 </div>
 
@@ -193,10 +212,27 @@
 
 <div id="printArea" class="print-area"></div>
 
+<!-- মোবাইল বটম নেভিগেশন -->
+<nav class="bottom-nav" id="bottomNav" aria-label="মোবাইল নেভিগেশন">
+  <button type="button" class="bn-btn active" data-tab="map"><span class="bn-ic">🗺️</span><span>মানচিত্র</span></button>
+  <button type="button" class="bn-btn" data-tab="compare"><span class="bn-ic">⚖️</span><span>তুলনা</span></button>
+  <button type="button" class="bn-btn" data-tab="explorer"><span class="bn-ic">🔭</span><span>এক্সপ্লোরার</span></button>
+  <button type="button" class="bn-btn" data-tab="quiz"><span class="bn-ic">🧠</span><span>কুইজ</span></button>
+  <button type="button" class="bn-btn" data-tab="game"><span class="bn-ic">🎮</span><span>গেম</span></button>
+</nav>
+
+<!-- PWA ইনস্টল ব্যানার -->
+<div class="install-banner" id="installBanner" hidden>
+  <div class="ib-text"><b>📱 বাংলাদেশ Civ অ্যাপ হিসেবে ইনস্টল করুন</b><span id="installHint">হোম স্ক্রিনে যোগ করলে অফলাইনেও চলবে।</span></div>
+  <button type="button" id="installBtn" class="next-btn">ইনস্টল করুন</button>
+  <button type="button" id="installClose" class="ib-close" aria-label="বন্ধ করুন">✕</button>
+</div>
+
 <script src="geo.js"></script>
 <script src="data.js"></script>
-<script src="upazila.js"></script>
+<!-- upazila.js (৩১৯KB) v4.js থেকে দরকারমতো লেজি-লোড হয় -->
 <script src="app.js"></script>
 <script src="v3.js"></script>
+<script src="v4.js"></script>
 </body>
 </html>

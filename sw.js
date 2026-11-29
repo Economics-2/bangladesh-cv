@@ -1,23 +1,26 @@
-/* বাংলাদেশ Civ — সার্ভিস ওয়ার্কার (অফলাইন ক্যাশ) */
-const CACHE = "bdciv-v3";
+/* বাংলাদেশ Civ — সার্ভিস ওয়ার্কার (অফলাইন ক্যাশ) v4 */
+const CACHE = "bdciv-v4";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
   "./v3.js",
+  "./v4.js",
   "./data.js",
   "./geo.js",
   "./upazila.js",
   "./favicon.svg",
   "./og-banner.svg",
-  "./icon-192.png",
-  "./icon-512.png",
   "./manifest.json",
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => Promise.allSettled(ASSETS.map((u) => c.add(u))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (e) => {
