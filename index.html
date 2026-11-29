@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র</title>
+<meta name="description" content="বাংলাদেশের ৬৪ জেলার আসল জনশুমারির ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র।">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:title" content="বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র">
+<meta property="og:description" content="বাংলাদেশের ৬৪ জেলার আসল জনশুমারির ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র।">
+<meta property="og:image" content="og-banner.svg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">🏛️</div>
+    <div>
+      <h1>বাংলাদেশ <span class="gold-text">Civ</span></h1>
+      <p class="tagline">আসল ডেটায় গড়া সভ্যতার মানচিত্র — ৬৪ জেলা, এক নজরে</p>
+    </div>
+  </div>
+  <div class="top-stats" id="topStats"></div>
+</header>
+
+<section class="controls">
+  <div class="lens-group" role="tablist" aria-label="ডেটা লেন্স">
+    <span class="lens-label">লেন্স:</span>
+    <div id="lensButtons"></div>
+  </div>
+  <div class="control-row">
+    <input type="search" id="searchBox" placeholder="জেলা খুঁজুন… (যেমন: কিশোরগঞ্জ / Kishoreganj)" aria-label="জেলা খুঁজুন">
+    <select id="divisionFilter" aria-label="বিভাগ ফিল্টার">
+      <option value="">সব বিভাগ</option>
+    </select>
+    <button id="resetBtn" type="button">রিসেট</button>
+  </div>
+</section>
+
+<main class="layout">
+  <section class="map-card">
+    <div class="map-head">
+      <h2 id="mapTitle">জনসংখ্যা</h2>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="map-wrap">
+      <svg id="map" viewBox="0 0 900 1270" role="img" aria-label="বাংলাদেশের জেলা মানচিত্র"></svg>
+      <div class="tooltip" id="tooltip" hidden></div>
+    </div>
+    <p class="map-note">মানচিত্র: BBS জেলা সীমানা (সরলীকৃত)। জেলায় ক্লিক করলে বিস্তারিত দেখা যাবে।</p>
+  </section>
+
+  <aside class="side">
+    <section class="detail-card" id="detailCard">
+      <p class="detail-empty">👈 মানচিত্রে কোনো জেলায় ক্লিক করুন — তার সভ্যতার বিবরণ এখানে আসবে।</p>
+    </section>
+
+    <section class="rank-card">
+      <h3>🏆 র‌্যাংকিং — <span id="rankLensName">জনসংখ্যা</span></h3>
+      <div class="rank-cols">
+        <div>
+          <h4>শীর্ষ ১০</h4>
+          <ol id="rankTop" class="rank-list"></ol>
+        </div>
+        <div>
+          <h4>নিচের ১০</h4>
+          <ol id="rankBottom" class="rank-list"></ol>
+        </div>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<footer class="footer">
+  <p>ডেটা: বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS) — জনশুমারি ও গৃহগণনা ২০২২, HIES ২০২২ ও Poverty Map ২০২২। <span class="approx-mark">~</span> চিহ্নিত মান বিভাগীয় হারের ভিত্তিতে আনুমানিক। “সোনা” অর্থনৈতিক সক্রিয়তার প্রক্সি স্কোর, GDP নয়। শিক্ষামূলক প্রোটোটাইপ — MH Academy।</p>
+</footer>
+
+<script src="geo.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
