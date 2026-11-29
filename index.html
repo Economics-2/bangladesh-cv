@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র</title>
-<meta name="description" content="বাংলাদেশের ৬৪ জেলার আসল জনশুমারির ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র।">
+<meta name="description" content="বাংলাদেশের ৬৪ জেলার আসল জনশুমারির ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র — ১১টি ডেটা লেন্স, জেলা তুলনা, এক্সপ্লোরার ও সভ্যতা গড়ার গেম।">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:title" content="বাংলাদেশ Civ — আসল ডেটায় গড়া সভ্যতার মানচিত্র">
-<meta property="og:description" content="বাংলাদেশের ৬৪ জেলার আসল জনশুমারির ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র।">
+<meta property="og:description" content="বাংলাদেশের ৬৪ জেলার আসল ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র — ১১টি লেন্স, তুলনা, এক্সপ্লোরার ও গেম।">
 <meta property="og:image" content="og-banner.svg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,62 +21,126 @@
     <div class="brand-icon">🏛️</div>
     <div>
       <h1>বাংলাদেশ <span class="gold-text">Civ</span></h1>
-      <p class="tagline">আসল ডেটায় গড়া সভ্যতার মানচিত্র — ৬৪ জেলা, এক নজরে</p>
+      <p class="tagline">আসল ডেটায় গড়া সভ্যতার মানচিত্র — ৬৪ জেলা, ১১ লেন্স, এক গেম</p>
     </div>
   </div>
   <div class="top-stats" id="topStats"></div>
 </header>
 
-<section class="controls">
-  <div class="lens-group" role="tablist" aria-label="ডেটা লেন্স">
-    <span class="lens-label">লেন্স:</span>
-    <div id="lensButtons"></div>
-  </div>
-  <div class="control-row">
-    <input type="search" id="searchBox" placeholder="জেলা খুঁজুন… (যেমন: কিশোরগঞ্জ / Kishoreganj)" aria-label="জেলা খুঁজুন">
-    <select id="divisionFilter" aria-label="বিভাগ ফিল্টার">
-      <option value="">সব বিভাগ</option>
-    </select>
-    <button id="resetBtn" type="button">রিসেট</button>
-  </div>
-</section>
+<nav class="tabs" role="tablist" aria-label="বিভাগ">
+  <button class="tab-btn active" data-tab="map" type="button">🗺️ মানচিত্র</button>
+  <button class="tab-btn" data-tab="compare" type="button">⚖️ জেলা তুলনা</button>
+  <button class="tab-btn" data-tab="explorer" type="button">🔭 এক্সপ্লোরার</button>
+  <button class="tab-btn" data-tab="game" type="button">🎮 সভ্যতা গড়ো</button>
+</nav>
 
-<main class="layout">
-  <section class="map-card">
-    <div class="map-head">
-      <h2 id="mapTitle">জনসংখ্যা</h2>
-      <div class="legend" id="legend"></div>
+<!-- ============ MAP TAB ============ -->
+<div class="tab-panel" id="panel-map">
+  <section class="controls">
+    <div class="lens-group" role="tablist" aria-label="ডেটা লেন্স">
+      <span class="lens-label">লেন্স:</span>
+      <div id="lensButtons"></div>
     </div>
-    <div class="map-wrap">
-      <svg id="map" viewBox="0 0 900 1270" role="img" aria-label="বাংলাদেশের জেলা মানচিত্র"></svg>
-      <div class="tooltip" id="tooltip" hidden></div>
+    <div class="control-row">
+      <input type="search" id="searchBox" placeholder="জেলা খুঁজুন… (যেমন: কিশোরগঞ্জ / Kishoreganj)" aria-label="জেলা খুঁজুন">
+      <select id="divisionFilter" aria-label="বিভাগ ফিল্টার">
+        <option value="">সব বিভাগ</option>
+      </select>
+      <div class="view-toggle" role="group" aria-label="মানচিত্রের ধরন">
+        <button id="viewReal" class="view-btn active" type="button">আসল মানচিত্র</button>
+        <button id="viewHex" class="view-btn" type="button">⬡ হেক্স গ্রিড</button>
+      </div>
+      <button id="resetBtn" type="button">রিসেট</button>
     </div>
-    <p class="map-note">মানচিত্র: BBS জেলা সীমানা (সরলীকৃত)। জেলায় ক্লিক করলে বিস্তারিত দেখা যাবে।</p>
   </section>
 
-  <aside class="side">
-    <section class="detail-card" id="detailCard">
-      <p class="detail-empty">👈 মানচিত্রে কোনো জেলায় ক্লিক করুন — তার সভ্যতার বিবরণ এখানে আসবে।</p>
+  <main class="layout">
+    <section class="map-card">
+      <div class="map-head">
+        <h2 id="mapTitle">জনসংখ্যা</h2>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="map-wrap">
+        <svg id="map" viewBox="0 0 900 1270" role="img" aria-label="বাংলাদেশের জেলা মানচিত্র"></svg>
+        <svg id="hexmap" viewBox="0 0 900 1270" role="img" aria-label="হেক্স গ্রিড মানচিত্র" hidden></svg>
+        <div class="tooltip" id="tooltip" hidden></div>
+      </div>
+      <p class="map-note" id="mapNote">মানচিত্র: BBS জেলা সীমানা (সরলীকৃত)। জেলায় ক্লিক করলে বিস্তারিত দেখা যাবে।</p>
     </section>
 
-    <section class="rank-card">
-      <h3>🏆 র‌্যাংকিং — <span id="rankLensName">জনসংখ্যা</span></h3>
-      <div class="rank-cols">
-        <div>
-          <h4>শীর্ষ ১০</h4>
-          <ol id="rankTop" class="rank-list"></ol>
+    <aside class="side">
+      <section class="detail-card" id="detailCard">
+        <p class="detail-empty">👈 মানচিত্রে কোনো জেলায় ক্লিক করুন — তার সভ্যতার বিবরণ এখানে আসবে।</p>
+      </section>
+
+      <section class="rank-card">
+        <h3>🏆 র‌্যাংকিং — <span id="rankLensName">জনসংখ্যা</span></h3>
+        <div class="rank-cols">
+          <div>
+            <h4>শীর্ষ ১০</h4>
+            <ol id="rankTop" class="rank-list"></ol>
+          </div>
+          <div>
+            <h4>নিচের ১০</h4>
+            <ol id="rankBottom" class="rank-list"></ol>
+          </div>
         </div>
-        <div>
-          <h4>নিচের ১০</h4>
-          <ol id="rankBottom" class="rank-list"></ol>
-        </div>
-      </div>
-    </section>
-  </aside>
-</main>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<!-- ============ COMPARE TAB ============ -->
+<div class="tab-panel" id="panel-compare" hidden>
+  <section class="panel-card">
+    <h2>⚖️ দুই জেলার তুলনা</h2>
+    <div class="compare-selects">
+      <select id="cmpA" aria-label="প্রথম জেলা"></select>
+      <span class="vs">বনাম</span>
+      <select id="cmpB" aria-label="দ্বিতীয় জেলা"></select>
+    </div>
+    <div id="compareResult"></div>
+  </section>
+</div>
+
+<!-- ============ EXPLORER TAB ============ -->
+<div class="tab-panel" id="panel-explorer" hidden>
+  <section class="panel-card">
+    <h2>🔭 এক্সপ্লোরার — সব জেলা, সব সূচক</h2>
+    <div class="explorer-controls">
+      <input type="search" id="expSearch" placeholder="টেবিলে খুঁজুন…" aria-label="টেবিলে খুঁজুন">
+      <label>X অক্ষ: <select id="scatterX"></select></label>
+      <label>Y অক্ষ: <select id="scatterY"></select></label>
+    </div>
+    <div class="scatter-wrap">
+      <svg id="scatter" viewBox="0 0 760 460" role="img" aria-label="স্ক্যাটার প্লট"></svg>
+      <p class="map-note">প্রতিটি বিন্দু একটি জেলা — ক্লিক করলে মানচিত্রে সেই জেলা দেখাবে।</p>
+    </div>
+    <div class="table-wrap">
+      <table id="expTable">
+        <thead><tr id="expHead"></tr></thead>
+        <tbody id="expBody"></tbody>
+      </table>
+    </div>
+    <p class="map-note">কলামের শিরোনামে ক্লিক করলে সাজানো (sort) হবে। <span class="approx-mark">~</span> = বিভাগীয় হারের ভিত্তিতে আনুমানিক।</p>
+  </section>
+</div>
+
+<!-- ============ GAME TAB ============ -->
+<div class="tab-panel" id="panel-game" hidden>
+  <section class="panel-card">
+    <h2>🎮 সভ্যতা গড়ো — ২০ টার্নের খেলা</h2>
+    <p class="game-intro">একটি জেলাকে রাজধানী বেছে নিন। প্রতি টার্নে জেলার আসল ডেটা থেকে সোনা 🪙, খাদ্য 🌾 ও বিজ্ঞান 🔬 আসবে। সোনা খরচ করে ভবন বানান — কারখানা, বিশ্ববিদ্যালয়, সেচ, বাঁধ। বন্যাপ্রবণ জেলায় বন্যার ঝুঁকি বেশি; বাঁধ বানালে ক্ষতি কমে। ২০ টার্ন শেষে স্কোর!</p>
+    <div class="game-setup">
+      <select id="gameDistrict" aria-label="রাজধানী জেলা বাছুন"></select>
+      <button id="gameStart" type="button">🏛️ সভ্যতা শুরু করুন</button>
+    </div>
+    <div id="gameArea"></div>
+  </section>
+</div>
 
 <footer class="footer">
-  <p>ডেটা: বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS) — জনশুমারি ও গৃহগণনা ২০২২, HIES ২০২২ ও Poverty Map ২০২২। <span class="approx-mark">~</span> চিহ্নিত মান বিভাগীয় হারের ভিত্তিতে আনুমানিক। “সোনা” অর্থনৈতিক সক্রিয়তার প্রক্সি স্কোর, GDP নয়। শিক্ষামূলক প্রোটোটাইপ — MH Academy।</p>
+  <p>ডেটা: বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS) — জনশুমারি ও গৃহগণনা ২০২২, HIES ২০২২, Poverty Map ২০২২ ও Yearbook of Agricultural Statistics ২০২৫; BDPolicyLab Hazard Atlas (GloFAS); Mapped in Bangladesh গার্মেন্টস জরিপ (BRAC University); UGC বিশ্ববিদ্যালয় তালিকা। <span class="approx-mark">~</span> চিহ্নিত মান আনুমানিক। “সোনা”, বন্যা, ধান ও শিল্প সূচক (১–১০) সম্পাদকীয় প্রক্সি স্কোর — GDP বা সরকারি পরিমাপ নয়। গেমের ইল্ড (সোনা/খাদ্য/উৎপাদন/বিজ্ঞান) এই ডেটা থেকে স্বচ্ছভাবে হিসাবকৃত খেলার সংখ্যা। শিক্ষামূলক প্রোটোটাইপ — MH Academy।</p>
 </footer>
 
 <script src="geo.js"></script>

@@ -1,8 +1,17 @@
-// বাংলাদেশ Civ — জেলা ডেটা (৬৪ জেলা)
+// বাংলাদেশ Civ — জেলা ডেটা (৬৪ জেলা) — v2
 // জনসংখ্যা ও আয়তন: BBS জনশুমারি ও গৃহগণনা ২০২২ (গণনাকৃত জনসংখ্যা) — যাচাইকৃত।
 // সাক্ষরতা: যাচাইকৃত জেলার মান BBS Census 2022 জেলা টেবিল থেকে; বাকিগুলোতে বিভাগীয় হার (litApprox=true, আনুমানিক)।
 // দারিদ্র্য: যাচাইকৃত জেলার মান BBS Poverty Map 2022 (SAE) থেকে; বাকিগুলোতে HIES 2022 বিভাগীয় হার (povApprox=true, আনুমানিক)।
-// gold: অর্থনৈতিক সক্রিয়তার প্রক্সি স্কোর (১–১০) — জনসংখ্যা, শিল্প ও বাণিজ্যিক গুরুত্বের ভিত্তিতে আনুমানিক, GDP নয়।
+// gold: অর্থনৈতিক সক্রিয়তার প্রক্সি স্কোর (১–১০) — আনুমানিক, GDP নয়।
+// v2 নতুন ক্ষেত্র:
+// flood: বন্যা ঝুঁকি সূচক ১–১০ (সম্পাদকীয় সূচক — BDPolicyLab 100-বছরের প্লাবনভূমি %, World Bank RIVER প্রকল্পের ১৪টি উচ্চ-ঝুঁকির জেলা ও BWDB বন্যাপ্রবণ তালিকার ভিত্তিতে)।
+// floodPct: 100-বছরের প্লাবনভূমিতে জনসংখ্যার % (BDPolicyLab Hazard Atlas, GloFAS) — শুধু প্রকাশিত ১৫ জেলায়; বাকিগুলোতে null।
+// rice: ধান উৎপাদন শক্তি সূচক ১–১০ (সম্পাদকীয় সূচক — BBS Yearbook of Agricultural Statistics 2025 / TBS ও BRRI-এর শীর্ষ উৎপাদক তালিকার ভিত্তিতে)।
+// industry: শিল্প ঘনত্ব সূচক ১–১০ (সম্পাদকীয় সূচক — MiB গার্মেন্টস জরিপ, EPZ অবস্থান ও পরিচিত শিল্পকেন্দ্রের ভিত্তিতে)।
+// garments: রপ্তানিমুখী গার্মেন্টস কারখানার সংখ্যা (Mapped in Bangladesh জরিপ, BRAC University) — শুধু ৪ জেলায় পৃথকভাবে প্রকাশিত; বাকিগুলোতে null (বাকি ৬০ জেলায় মোট মাত্র ৭৬টি)।
+// eduUni: পাবলিক বিশ্ববিদ্যালয়ের সংখ্যা (UGC তালিকাভিত্তিক আনুমানিক — উৎসভেদে সামান্য ভিন্ন হতে পারে)।
+// geoType: ভৌগোলিক চরিত্র (Banglapedia ভূ-প্রাকৃতিক অঞ্চলের ভিত্তিতে)।
+// neighbors: geo.js-এর সীমানা বহুভুজের অভিন্ন শীর্ষবিন্দু থেকে হিসাবকৃত প্রতিবেশী জেলা।
 const DISTRICTS = [
  {
   "name": "Dhaka",
@@ -18,7 +27,25 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "রাজধানী",
   "gold": 10,
-  "desc": "দেশের রাজধানী ও অর্থনীতির প্রাণকেন্দ্র; সরকার, অর্থ, শিক্ষা ও সেবা খাতের কেন্দ্র।"
+  "desc": "দেশের রাজধানী ও অর্থনীতির প্রাণকেন্দ্র; সরকার, অর্থ, শিক্ষা ও সেবা খাতের কেন্দ্র।",
+  "flood": 7,
+  "floodPct": 45,
+  "rice": 2,
+  "cropNote": "নগর জেলা — কৃষিজমি কম",
+  "industry": 10,
+  "garments": 1351,
+  "eduUni": 11,
+  "eduNote": "ঢাকা বিশ্ববিদ্যালয়, বুয়েট, জাহাঙ্গীরনগর, জগন্নাথসহ ১১+ পাবলিক বিশ্ববিদ্যালয়",
+  "geoType": "মধুপুর প্লাবনভূমি",
+  "geoIcon": "🏙️",
+  "neighbors": [
+   "Faridpur",
+   "Gazipur",
+   "Manikganj",
+   "Munshiganj",
+   "Narayanganj",
+   "Tangail"
+  ]
  },
  {
   "name": "Chattogram",
@@ -34,7 +61,25 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "বন্দর",
   "gold": 9,
-  "desc": "দেশের প্রধান সমুদ্রবন্দর ও দ্বিতীয় বৃহত্তম নগরী; বাণিজ্য, ইস্পাত ও শিল্পের কেন্দ্র।"
+  "desc": "দেশের প্রধান সমুদ্রবন্দর ও দ্বিতীয় বৃহত্তম নগরী; বাণিজ্য, ইস্পাত ও শিল্পের কেন্দ্র।",
+  "flood": 5,
+  "floodPct": 22,
+  "rice": 6,
+  "cropNote": "ধান, সবজি ও ফল",
+  "industry": 9,
+  "garments": 386,
+  "eduUni": 5,
+  "eduNote": "চট্টগ্রাম বিশ্ববিদ্যালয়, চুয়েট, ভেটেরিনারি বিশ্ববিদ্যালয়",
+  "geoType": "উপকূল ও পাহাড়ের পাদদেশ",
+  "geoIcon": "⛰️",
+  "neighbors": [
+   "Bandarban",
+   "Cox's Bazar",
+   "Feni",
+   "Khagrachhari",
+   "Noakhali",
+   "Rangamati"
+  ]
  },
  {
   "name": "Cumilla",
@@ -50,7 +95,24 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "শিক্ষা/বাণিজ্য",
   "gold": 6,
-  "desc": "ঢাকা–চট্টগ্রাম মহাসড়কের ধারে কৃষি, বাণিজ্য ও প্রবাসী আয়ের বড় জেলা।"
+  "desc": "ঢাকা–চট্টগ্রাম মহাসড়কের ধারে কৃষি, বাণিজ্য ও প্রবাসী আয়ের বড় জেলা।",
+  "flood": 8,
+  "floodPct": 76,
+  "rice": 7,
+  "cropNote": "ধান ও সবজি",
+  "industry": 6,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "কুমিল্লা বিশ্ববিদ্যালয়",
+  "geoType": "মেঘনা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Brahmanbaria",
+   "Chandpur",
+   "Munshiganj",
+   "Narayanganj",
+   "Noakhali"
+  ]
  },
  {
   "name": "Mymensingh",
@@ -66,7 +128,25 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "শিক্ষা/কৃষি",
   "gold": 5,
-  "desc": "বাংলাদেশ কৃষি বিশ্ববিদ্যালয়ের শহর; মৎস্য ও কৃষিতে অগ্রণী।"
+  "desc": "বাংলাদেশ কৃষি বিশ্ববিদ্যালয়ের শহর; মৎস্য ও কৃষিতে অগ্রণী।",
+  "flood": 8,
+  "floodPct": null,
+  "rice": 10,
+  "cropNote": "বোরো ধানে দেশের শীর্ষ (জাতীয় উৎপাদনের ~৫.৩%)",
+  "industry": 4,
+  "garments": null,
+  "eduUni": 2,
+  "eduNote": "বাংলাদেশ কৃষি বিশ্ববিদ্যালয়",
+  "geoType": "পুরনো ব্রহ্মপুত্র প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Gazipur",
+   "Jamalpur",
+   "Kishoreganj",
+   "Netrokona",
+   "Sherpur",
+   "Tangail"
+  ]
  },
  {
   "name": "Gazipur",
@@ -82,7 +162,24 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "শিল্প/গার্মেন্টস",
   "gold": 8,
-  "desc": "ঢাকার উত্তরে গার্মেন্টস ও টেক্সটাইল শিল্পের বিস্ফোরণে গড়ে ওঠা শিল্পজেলা।"
+  "desc": "ঢাকার উত্তরে গার্মেন্টস ও টেক্সটাইল শিল্পের বিস্ফোরণে গড়ে ওঠা শিল্পজেলা।",
+  "flood": 5,
+  "floodPct": 27,
+  "rice": 3,
+  "cropNote": "শিল্পাঞ্চল — কৃষি সীমিত",
+  "industry": 10,
+  "garments": 1057,
+  "eduUni": 3,
+  "eduNote": "ডুয়েট ও কৃষি বিশ্ববিদ্যালয়",
+  "geoType": "মধুপুর টিলা অঞ্চল",
+  "geoIcon": "🌳",
+  "neighbors": [
+   "Dhaka",
+   "Mymensingh",
+   "Narayanganj",
+   "Narsingdi",
+   "Tangail"
+  ]
  },
  {
   "name": "Tangail",
@@ -98,7 +195,25 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "তাঁত/শাড়ি",
   "gold": 5,
-  "desc": "যমুনা সেতুর পূর্ব প্রান্ত; তাঁতের শাড়ি ও কৃষির জন্য পরিচিত।"
+  "desc": "যমুনা সেতুর পূর্ব প্রান্ত; তাঁতের শাড়ি ও কৃষির জন্য পরিচিত।",
+  "flood": 9,
+  "floodPct": null,
+  "rice": 8,
+  "cropNote": "ধান ও পাট",
+  "industry": 5,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "যমুনা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Dhaka",
+   "Gazipur",
+   "Jamalpur",
+   "Manikganj",
+   "Mymensingh",
+   "Sirajganj"
+  ]
  },
  {
   "name": "Narayanganj",
@@ -114,7 +229,24 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "শিল্প/গার্মেন্টস",
   "gold": 8,
-  "desc": "ঐতিহাসিক নদীবন্দর, এখন নিটওয়্যার ও রঞ্জন শিল্পের রাজধানী।"
+  "desc": "ঐতিহাসিক নদীবন্দর, এখন নিটওয়্যার ও রঞ্জন শিল্পের রাজধানী।",
+  "flood": 9,
+  "floodPct": 91,
+  "rice": 1,
+  "cropNote": "শিল্পাঞ্চল — কৃষি খুব কম",
+  "industry": 9,
+  "garments": 615,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "শীতলক্ষ্যা নদীতীর",
+  "geoIcon": "🏭",
+  "neighbors": [
+   "Cumilla",
+   "Dhaka",
+   "Gazipur",
+   "Munshiganj",
+   "Narsingdi"
+  ]
  },
  {
   "name": "Sylhet",
@@ -130,7 +262,22 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "রেমিট্যান্স/চা",
   "gold": 6,
-  "desc": "চা-বাগান, হাওর আর যুক্তরাজ্য প্রবাসীদের রেমিট্যান্সের জেলা।"
+  "desc": "চা-বাগান, হাওর আর যুক্তরাজ্য প্রবাসীদের রেমিট্যান্সের জেলা।",
+  "flood": 9,
+  "floodPct": null,
+  "rice": 7,
+  "cropNote": "ধান ও চা",
+  "industry": 4,
+  "garments": null,
+  "eduUni": 2,
+  "eduNote": "শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়",
+  "geoType": "হাওর ও টিলা",
+  "geoIcon": "💧",
+  "neighbors": [
+   "Habiganj",
+   "Moulvibazar",
+   "Sunamganj"
+  ]
  },
  {
   "name": "Bogura",
@@ -146,7 +293,25 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "কৃষি/দই",
   "gold": 5,
-  "desc": "উত্তরবঙ্গের বাণিজ্যকেন্দ্র; দই, কৃষি ও হালকা প্রকৌশলের জন্য খ্যাত।"
+  "desc": "উত্তরবঙ্গের বাণিজ্যকেন্দ্র; দই, কৃষি ও হালকা প্রকৌশলের জন্য খ্যাত।",
+  "flood": 8,
+  "floodPct": null,
+  "rice": 9,
+  "cropNote": "ধান, আলু ও সবজি",
+  "industry": 5,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "বরেন্দ্রের প্রান্ত ও প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Gaibandha",
+   "Jamalpur",
+   "Joypurhat",
+   "Naogaon",
+   "Natore",
+   "Sirajganj"
+  ]
  },
  {
   "name": "Noakhali",
@@ -162,7 +327,24 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "প্রবাসী/কৃষি",
   "gold": 4,
-  "desc": "উপকূলীয় জেলা; মধ্যপ্রাচ্যসহ প্রবাসী শ্রমিকের বড় উৎস।"
+  "desc": "উপকূলীয় জেলা; মধ্যপ্রাচ্যসহ প্রবাসী শ্রমিকের বড় উৎস।",
+  "flood": 9,
+  "floodPct": 84,
+  "rice": 6,
+  "cropNote": "ধান ও নারকেল",
+  "industry": 3,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "উপকূলীয় চরাঞ্চল",
+  "geoIcon": "🌊",
+  "neighbors": [
+   "Bhola",
+   "Chattogram",
+   "Cumilla",
+   "Feni",
+   "Lakshmipur"
+  ]
  },
  {
   "name": "Sirajganj",
@@ -178,7 +360,24 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "তাঁত/কৃষি",
   "gold": 4,
-  "desc": "যমুনার তীরে তাঁত শিল্প ও কৃষির জেলা।"
+  "desc": "যমুনার তীরে তাঁত শিল্প ও কৃষির জেলা।",
+  "flood": 10,
+  "floodPct": null,
+  "rice": 8,
+  "cropNote": "ধান ও তাঁত",
+  "industry": 4,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "যমুনা চরাঞ্চল",
+  "geoIcon": "🏝️",
+  "neighbors": [
+   "Bogura",
+   "Jamalpur",
+   "Natore",
+   "Pabna",
+   "Tangail"
+  ]
  },
  {
   "name": "Dinajpur",
@@ -194,7 +393,24 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "ধান/লিচু",
   "gold": 4,
-  "desc": "দেশের ধানের ভান্ডার; লিচুর জন্যও বিখ্যাত।"
+  "desc": "দেশের ধানের ভান্ডার; লিচুর জন্যও বিখ্যাত।",
+  "flood": 5,
+  "floodPct": null,
+  "rice": 10,
+  "cropNote": "আমনে দেশের শীর্ষ (~৫.২%), লিচু",
+  "industry": 3,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "হাজী মোহাম্মদ দানেশ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়",
+  "geoType": "বরেন্দ্র ও পাদভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Gaibandha",
+   "Joypurhat",
+   "Nilphamari",
+   "Rangpur",
+   "Thakurgaon"
+  ]
  },
  {
   "name": "Brahmanbaria",
@@ -210,7 +426,23 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/গ্যাস",
   "gold": 4,
-  "desc": "তিতাস গ্যাসক্ষেত্র ও কৃষির জেলা।"
+  "desc": "তিতাস গ্যাসক্ষেত্র ও কৃষির জেলা।",
+  "flood": 8,
+  "floodPct": 84,
+  "rice": 7,
+  "cropNote": "ধান ও মাছ",
+  "industry": 4,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "তিতাস প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Cumilla",
+   "Habiganj",
+   "Kishoreganj",
+   "Narsingdi"
+  ]
  },
  {
   "name": "Kishoreganj",
@@ -226,7 +458,25 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "হাওর/ধান",
   "gold": 3,
-  "desc": "হাওরাঞ্চলের জেলা; বোরো ধান ও মাছের ভান্ডার।"
+  "desc": "হাওরাঞ্চলের জেলা; বোরো ধান ও মাছের ভান্ডার।",
+  "flood": 9,
+  "floodPct": null,
+  "rice": 9,
+  "cropNote": "হাওরের বোরো ধান ও মাছ",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "কিশোরগঞ্জ বিশ্ববিদ্যালয়",
+  "geoType": "হাওরাঞ্চল",
+  "geoIcon": "💧",
+  "neighbors": [
+   "Brahmanbaria",
+   "Habiganj",
+   "Mymensingh",
+   "Narsingdi",
+   "Netrokona",
+   "Sunamganj"
+  ]
  },
  {
   "name": "Rangpur",
@@ -242,7 +492,24 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি",
   "gold": 4,
-  "desc": "উত্তরের কৃষি জেলা; ধান, আলু ও তামাকের উৎপাদন।"
+  "desc": "উত্তরের কৃষি জেলা; ধান, আলু ও তামাকের উৎপাদন।",
+  "flood": 8,
+  "floodPct": null,
+  "rice": 9,
+  "cropNote": "ধান, আলু ও তামাক",
+  "industry": 3,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "বেগম রোকেয়া বিশ্ববিদ্যালয়",
+  "geoType": "তিস্তা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Dinajpur",
+   "Gaibandha",
+   "Kurigram",
+   "Lalmonirhat",
+   "Nilphamari"
+  ]
  },
  {
   "name": "Jashore",
@@ -258,7 +525,24 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/ফুল",
   "gold": 5,
-  "desc": "গদখালির ফুল, খেজুরের গুড় ও কৃষির জেলা; বেনাপোল স্থলবন্দর এখানে।"
+  "desc": "গদখালির ফুল, খেজুরের গুড় ও কৃষির জেলা; বেনাপোল স্থলবন্দর এখানে।",
+  "flood": 5,
+  "floodPct": null,
+  "rice": 8,
+  "cropNote": "ধান, ফুল ও খেজুরের গুড়",
+  "industry": 4,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "গঙ্গা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Jhenaidah",
+   "Khulna",
+   "Magura",
+   "Narail",
+   "Satkhira"
+  ]
  },
  {
   "name": "Rajshahi",
@@ -274,7 +558,23 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "রেশম/আম",
   "gold": 5,
-  "desc": "রেশম, আম ও শিক্ষার শহর; পদ্মার তীরের বিভাগীয় কেন্দ্র।"
+  "desc": "রেশম, আম ও শিক্ষার শহর; পদ্মার তীরের বিভাগীয় কেন্দ্র।",
+  "flood": 4,
+  "floodPct": null,
+  "rice": 7,
+  "cropNote": "আম, রেশম ও ধান",
+  "industry": 4,
+  "garments": null,
+  "eduUni": 3,
+  "eduNote": "রাজশাহী বিশ্ববিদ্যালয় ও রুয়েট",
+  "geoType": "বরেন্দ্র ভূমি",
+  "geoIcon": "🏜️",
+  "neighbors": [
+   "Chapai Nawabganj",
+   "Kushtia",
+   "Naogaon",
+   "Natore"
+  ]
  },
  {
   "name": "Pabna",
@@ -290,7 +590,24 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "শিল্প/কৃষি",
   "gold": 4,
-  "desc": "ঈশ্বরদী EPZ, ওষুধশিল্প ও কৃষির জেলা।"
+  "desc": "ঈশ্বরদী EPZ, ওষুধশিল্প ও কৃষির জেলা।",
+  "flood": 8,
+  "floodPct": null,
+  "rice": 7,
+  "cropNote": "ধান, পেঁয়াজ ও লিচু",
+  "industry": 5,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "পদ্মা–যমুনা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Kushtia",
+   "Manikganj",
+   "Natore",
+   "Rajbari",
+   "Sirajganj"
+  ]
  },
  {
   "name": "Cox's Bazar",
@@ -306,7 +623,21 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "পর্যটন",
   "gold": 5,
-  "desc": "বিশ্বের দীর্ঘতম সমুদ্রসৈকতের জেলা; পর্যটনের রাজধানী।"
+  "desc": "বিশ্বের দীর্ঘতম সমুদ্রসৈকতের জেলা; পর্যটনের রাজধানী।",
+  "flood": 5,
+  "floodPct": null,
+  "rice": 4,
+  "cropNote": "ধান, লবণ ও মৎস্য",
+  "industry": 3,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "সমুদ্র উপকূল ও পাহাড়",
+  "geoIcon": "🏖️",
+  "neighbors": [
+   "Bandarban",
+   "Chattogram"
+  ]
  },
  {
   "name": "Naogaon",
@@ -322,7 +653,24 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "ধান",
   "gold": 3,
-  "desc": "ধান উৎপাদনে দেশের শীর্ষ জেলাগুলোর একটি।"
+  "desc": "ধান উৎপাদনে দেশের শীর্ষ জেলাগুলোর একটি।",
+  "flood": 5,
+  "floodPct": null,
+  "rice": 10,
+  "cropNote": "ধান উৎপাদনে শীর্ষ সারির জেলা",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "বরেন্দ্র ভূমি",
+  "geoIcon": "🏜️",
+  "neighbors": [
+   "Bogura",
+   "Chapai Nawabganj",
+   "Joypurhat",
+   "Natore",
+   "Rajshahi"
+  ]
  },
  {
   "name": "Sunamganj",
@@ -338,7 +686,23 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "হাওর/ধান",
   "gold": 3,
-  "desc": "টাঙ্গুয়ার হাওরসহ হাওরাঞ্চল; এক ফসলি বোরো ধানের জেলা।"
+  "desc": "টাঙ্গুয়ার হাওরসহ হাওরাঞ্চল; এক ফসলি বোরো ধানের জেলা।",
+  "flood": 10,
+  "floodPct": null,
+  "rice": 10,
+  "cropNote": "হাওরের এক ফসলি বোরো",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "হাওরাঞ্চল",
+  "geoIcon": "💧",
+  "neighbors": [
+   "Habiganj",
+   "Kishoreganj",
+   "Netrokona",
+   "Sylhet"
+  ]
  },
  {
   "name": "Chandpur",
@@ -354,7 +718,23 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "ইলিশ/নদীবন্দর",
   "gold": 3,
-  "desc": "ইলিশের রাজধানী; মেঘনা–পদ্মা–ডাকাতিয়ার মোহনার নদীবন্দর।"
+  "desc": "ইলিশের রাজধানী; মেঘনা–পদ্মা–ডাকাতিয়ার মোহনার নদীবন্দর।",
+  "flood": 9,
+  "floodPct": 93,
+  "rice": 5,
+  "cropNote": "ইলিশ ও ধান",
+  "industry": 3,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "নদীর মোহনা",
+  "geoIcon": "🌊",
+  "neighbors": [
+   "Barishal",
+   "Cumilla",
+   "Lakshmipur",
+   "Munshiganj"
+  ]
  },
  {
   "name": "Khulna",
@@ -370,7 +750,23 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "চিংড়ি/শিল্প",
   "gold": 6,
-  "desc": "মংলা বন্দর, চিংড়ি ও সুন্দরবনের প্রবেশদ্বার।"
+  "desc": "মংলা বন্দর, চিংড়ি ও সুন্দরবনের প্রবেশদ্বার।",
+  "flood": 7,
+  "floodPct": 44,
+  "rice": 5,
+  "cropNote": "চিংড়ি ও ধান",
+  "industry": 6,
+  "garments": null,
+  "eduUni": 2,
+  "eduNote": "খুলনা বিশ্ববিদ্যালয় ও কুয়েট",
+  "geoType": "সুন্দরবন উপকূল",
+  "geoIcon": "🐯",
+  "neighbors": [
+   "Bagerhat",
+   "Jashore",
+   "Narail",
+   "Satkhira"
+  ]
  },
  {
   "name": "Narsingdi",
@@ -386,7 +782,23 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "তাঁত/শিল্প",
   "gold": 5,
-  "desc": "তাঁত ও টেক্সটাইল শিল্পের ঐতিহ্যবাহী জেলা।"
+  "desc": "তাঁত ও টেক্সটাইল শিল্পের ঐতিহ্যবাহী জেলা।",
+  "flood": 7,
+  "floodPct": null,
+  "rice": 4,
+  "cropNote": "সবজি ও কলা",
+  "industry": 6,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "মেঘনা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Brahmanbaria",
+   "Gazipur",
+   "Kishoreganj",
+   "Narayanganj"
+  ]
  },
  {
   "name": "Barishal",
@@ -402,7 +814,28 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "ধান/নদী",
   "gold": 4,
-  "desc": "'ধান-নদী-খাল' — নদীমাতৃক দক্ষিণের বিভাগীয় শহর।"
+  "desc": "'ধান-নদী-খাল' — নদীমাতৃক দক্ষিণের বিভাগীয় শহর।",
+  "flood": 9,
+  "floodPct": 96,
+  "rice": 7,
+  "cropNote": "ধান ও পেয়ারা",
+  "industry": 3,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "বরিশাল বিশ্ববিদ্যালয়",
+  "geoType": "নদী-খালের জাল",
+  "geoIcon": "🚣",
+  "neighbors": [
+   "Barguna",
+   "Bhola",
+   "Chandpur",
+   "Gopalganj",
+   "Jhalokati",
+   "Madaripur",
+   "Patuakhali",
+   "Pirojpur",
+   "Shariatpur"
+  ]
  },
  {
   "name": "Gaibandha",
@@ -418,7 +851,25 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/চর",
   "gold": 2,
-  "desc": "তিস্তা–ব্রহ্মপুত্রের চরাঞ্চল; কৃষিনির্ভর জেলা।"
+  "desc": "তিস্তা–ব্রহ্মপুত্রের চরাঞ্চল; কৃষিনির্ভর জেলা।",
+  "flood": 10,
+  "floodPct": null,
+  "rice": 8,
+  "cropNote": "ধান ও চরের ফসল",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "ব্রহ্মপুত্র চরাঞ্চল",
+  "geoIcon": "🏝️",
+  "neighbors": [
+   "Bogura",
+   "Dinajpur",
+   "Jamalpur",
+   "Joypurhat",
+   "Kurigram",
+   "Rangpur"
+  ]
  },
  {
   "name": "Jamalpur",
@@ -434,7 +885,26 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/হস্তশিল্প",
   "gold": 2,
-  "desc": "ব্রহ্মপুত্রের তীরে কৃষি ও নকশিকাঁথার জেলা।"
+  "desc": "ব্রহ্মপুত্রের তীরে কৃষি ও নকশিকাঁথার জেলা।",
+  "flood": 10,
+  "floodPct": null,
+  "rice": 8,
+  "cropNote": "ধান ও সবজি",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "ব্রহ্মপুত্র চরাঞ্চল",
+  "geoIcon": "🏝️",
+  "neighbors": [
+   "Bogura",
+   "Gaibandha",
+   "Kurigram",
+   "Mymensingh",
+   "Sherpur",
+   "Sirajganj",
+   "Tangail"
+  ]
  },
  {
   "name": "Habiganj",
@@ -450,7 +920,24 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "চা/গ্যাস",
   "gold": 3,
-  "desc": "চা-বাগান ও গ্যাসক্ষেত্রের জেলা।"
+  "desc": "চা-বাগান ও গ্যাসক্ষেত্রের জেলা।",
+  "flood": 9,
+  "floodPct": null,
+  "rice": 8,
+  "cropNote": "চা ও ধান",
+  "industry": 3,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "হাওর ও টিলা",
+  "geoIcon": "💧",
+  "neighbors": [
+   "Brahmanbaria",
+   "Kishoreganj",
+   "Moulvibazar",
+   "Sunamganj",
+   "Sylhet"
+  ]
  },
  {
   "name": "Kurigram",
@@ -466,7 +953,23 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "চর/কৃষি",
   "gold": 2,
-  "desc": "ব্রহ্মপুত্রের চরাঞ্চল; নদীভাঙন ও দারিদ্র্যের চ্যালেঞ্জ।"
+  "desc": "ব্রহ্মপুত্রের চরাঞ্চল; নদীভাঙন ও দারিদ্র্যের চ্যালেঞ্জ।",
+  "flood": 10,
+  "floodPct": null,
+  "rice": 8,
+  "cropNote": "ধান ও চরের ফসল",
+  "industry": 1,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "ব্রহ্মপুত্র চরাঞ্চল",
+  "geoIcon": "🏝️",
+  "neighbors": [
+   "Gaibandha",
+   "Jamalpur",
+   "Lalmonirhat",
+   "Rangpur"
+  ]
  },
  {
   "name": "Netrokona",
@@ -482,7 +985,22 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "হাওর/ধান",
   "gold": 2,
-  "desc": "হাওর ও গারো পাহাড়ের পাদদেশের জেলা।"
+  "desc": "হাওর ও গারো পাহাড়ের পাদদেশের জেলা।",
+  "flood": 9,
+  "floodPct": null,
+  "rice": 9,
+  "cropNote": "হাওরের বোরো ধান",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "হাওর ও গারো পাদদেশ",
+  "geoIcon": "💧",
+  "neighbors": [
+   "Kishoreganj",
+   "Mymensingh",
+   "Sunamganj"
+  ]
  },
  {
   "name": "Satkhira",
@@ -498,7 +1016,21 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "চিংড়ি/সুন্দরবন",
   "gold": 3,
-  "desc": "সুন্দরবনসংলগ্ন চিংড়ি ও আমের জেলা।"
+  "desc": "সুন্দরবনসংলগ্ন চিংড়ি ও আমের জেলা।",
+  "flood": 7,
+  "floodPct": null,
+  "rice": 5,
+  "cropNote": "চিংড়ি ও আম",
+  "industry": 3,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "সুন্দরবন উপকূল",
+  "geoIcon": "🐯",
+  "neighbors": [
+   "Jashore",
+   "Khulna"
+  ]
  },
  {
   "name": "Faridpur",
@@ -514,7 +1046,25 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/পাট",
   "gold": 3,
-  "desc": "পদ্মার তীরে পাট ও কৃষির ঐতিহ্যবাহী জেলা।"
+  "desc": "পদ্মার তীরে পাট ও কৃষির ঐতিহ্যবাহী জেলা।",
+  "flood": 9,
+  "floodPct": 91,
+  "rice": 6,
+  "cropNote": "পাট ও ধান",
+  "industry": 3,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "পদ্মা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Dhaka",
+   "Gopalganj",
+   "Madaripur",
+   "Magura",
+   "Narail",
+   "Rajbari"
+  ]
  },
  {
   "name": "Kushtia",
@@ -530,7 +1080,26 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "সংস্কৃতি/কৃষি",
   "gold": 3,
-  "desc": "লালন শাহ ও রবীন্দ্রনাথের শিলাইদহের সাংস্কৃতিক জেলা।"
+  "desc": "লালন শাহ ও রবীন্দ্রনাথের শিলাইদহের সাংস্কৃতিক জেলা।",
+  "flood": 6,
+  "floodPct": null,
+  "rice": 6,
+  "cropNote": "ধান, তামাক ও পাট",
+  "industry": 4,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "ইসলামী বিশ্ববিদ্যালয়",
+  "geoType": "গঙ্গা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Chuadanga",
+   "Jhenaidah",
+   "Meherpur",
+   "Natore",
+   "Pabna",
+   "Rajbari",
+   "Rajshahi"
+  ]
  },
  {
   "name": "Moulvibazar",
@@ -546,7 +1115,21 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "চা/হাওর",
   "gold": 3,
-  "desc": "শ্রীমঙ্গলের চা-বাগান ও হাকালুকি হাওরের জেলা।"
+  "desc": "শ্রীমঙ্গলের চা-বাগান ও হাকালুকি হাওরের জেলা।",
+  "flood": 8,
+  "floodPct": null,
+  "rice": 6,
+  "cropNote": "চা ও ধান",
+  "industry": 3,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "হাওর ও চা-টিলা",
+  "geoIcon": "🍃",
+  "neighbors": [
+   "Habiganj",
+   "Sylhet"
+  ]
  },
  {
   "name": "Nilphamari",
@@ -562,7 +1145,23 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/EPZ",
   "gold": 3,
-  "desc": "উত্তরা EPZ ও কৃষির জেলা।"
+  "desc": "উত্তরা EPZ ও কৃষির জেলা।",
+  "flood": 8,
+  "floodPct": null,
+  "rice": 8,
+  "cropNote": "ধান ও আলু",
+  "industry": 4,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "তিস্তা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Dinajpur",
+   "Lalmonirhat",
+   "Panchagarh",
+   "Rangpur"
+  ]
  },
  {
   "name": "Jhenaidah",
@@ -578,7 +1177,24 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি",
   "gold": 2,
-  "desc": "দক্ষিণ-পশ্চিমের কৃষি জেলা।"
+  "desc": "দক্ষিণ-পশ্চিমের কৃষি জেলা।",
+  "flood": 5,
+  "floodPct": null,
+  "rice": 7,
+  "cropNote": "ধান ও পাট",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "গঙ্গা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Chuadanga",
+   "Jashore",
+   "Kushtia",
+   "Magura",
+   "Rajbari"
+  ]
  },
  {
   "name": "Lakshmipur",
@@ -594,7 +1210,22 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/প্রবাসী",
   "gold": 2,
-  "desc": "মেঘনার তীরে কৃষি ও প্রবাসী আয়ের জেলা।"
+  "desc": "মেঘনার তীরে কৃষি ও প্রবাসী আয়ের জেলা।",
+  "flood": 10,
+  "floodPct": 97,
+  "rice": 5,
+  "cropNote": "ধান ও নারকেল",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "মেঘনা উপকূল",
+  "geoIcon": "🌊",
+  "neighbors": [
+   "Bhola",
+   "Chandpur",
+   "Noakhali"
+  ]
  },
  {
   "name": "Bhola",
@@ -610,7 +1241,23 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "দ্বীপ/মৎস্য",
   "gold": 2,
-  "desc": "দেশের বৃহত্তম দ্বীপ জেলা; মৎস্য ও কৃষি।"
+  "desc": "দেশের বৃহত্তম দ্বীপ জেলা; মৎস্য ও কৃষি।",
+  "flood": 9,
+  "floodPct": 90,
+  "rice": 6,
+  "cropNote": "ধান ও মৎস্য",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "দ্বীপ জেলা",
+  "geoIcon": "🏝️",
+  "neighbors": [
+   "Barishal",
+   "Lakshmipur",
+   "Noakhali",
+   "Patuakhali"
+  ]
  },
  {
   "name": "Natore",
@@ -626,7 +1273,25 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/চিনি",
   "gold": 2,
-  "desc": "চিনিকল ও উত্তরা গণভবনের জেলা।"
+  "desc": "চিনিকল ও উত্তরা গণভবনের জেলা।",
+  "flood": 7,
+  "floodPct": null,
+  "rice": 7,
+  "cropNote": "ধান ও আখ",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "চলনবিল অঞ্চল",
+  "geoIcon": "💧",
+  "neighbors": [
+   "Bogura",
+   "Kushtia",
+   "Naogaon",
+   "Pabna",
+   "Rajshahi",
+   "Sirajganj"
+  ]
  },
  {
   "name": "Chapai Nawabganj",
@@ -642,7 +1307,21 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "আম/রেশম",
   "gold": 3,
-  "desc": "আমের রাজধানী; রেশম শিল্পেরও ঐতিহ্য।"
+  "desc": "আমের রাজধানী; রেশম শিল্পেরও ঐতিহ্য।",
+  "flood": 5,
+  "floodPct": null,
+  "rice": 6,
+  "cropNote": "আম ও রেশম",
+  "industry": 3,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "বরেন্দ্র ভূমি",
+  "geoIcon": "🏜️",
+  "neighbors": [
+   "Naogaon",
+   "Rajshahi"
+  ]
  },
  {
   "name": "Patuakhali",
@@ -658,7 +1337,22 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "উপকূল/পর্যটন",
   "gold": 2,
-  "desc": "কুয়াকাটা সমুদ্রসৈকতের উপকূলীয় জেলা।"
+  "desc": "কুয়াকাটা সমুদ্রসৈকতের উপকূলীয় জেলা।",
+  "flood": 8,
+  "floodPct": 86,
+  "rice": 6,
+  "cropNote": "ধান ও মৎস্য",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "পটুয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়",
+  "geoType": "সমুদ্র উপকূল",
+  "geoIcon": "🏖️",
+  "neighbors": [
+   "Barguna",
+   "Barishal",
+   "Bhola"
+  ]
  },
  {
   "name": "Feni",
@@ -674,7 +1368,21 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "বাণিজ্য/প্রবাসী",
   "gold": 4,
-  "desc": "ঢাকা–চট্টগ্রাম পথে বাণিজ্য ও প্রবাসী আয়ের জেলা।"
+  "desc": "ঢাকা–চট্টগ্রাম পথে বাণিজ্য ও প্রবাসী আয়ের জেলা।",
+  "flood": 7,
+  "floodPct": null,
+  "rice": 5,
+  "cropNote": "ধান ও সবজি",
+  "industry": 4,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "উপকূলীয় প্লাবনভূমি",
+  "geoIcon": "🌊",
+  "neighbors": [
+   "Chattogram",
+   "Noakhali"
+  ]
  },
  {
   "name": "Munshiganj",
@@ -690,7 +1398,24 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "আলু/কৃষি",
   "gold": 3,
-  "desc": "আলু উৎপাদনে শীর্ষ; পদ্মার তীরের জেলা।"
+  "desc": "আলু উৎপাদনে শীর্ষ; পদ্মার তীরের জেলা।",
+  "flood": 9,
+  "floodPct": 94,
+  "rice": 6,
+  "cropNote": "আলু উৎপাদনে শীর্ষ",
+  "industry": 4,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "পদ্মা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Chandpur",
+   "Cumilla",
+   "Dhaka",
+   "Narayanganj",
+   "Shariatpur"
+  ]
  },
  {
   "name": "Bagerhat",
@@ -706,7 +1431,23 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "সুন্দরবন/চিংড়ি",
   "gold": 2,
-  "desc": "সুন্দরবন ও ষাট গম্বুজ মসজিদের জেলা; চিংড়ি চাষ।"
+  "desc": "সুন্দরবন ও ষাট গম্বুজ মসজিদের জেলা; চিংড়ি চাষ।",
+  "flood": 7,
+  "floodPct": null,
+  "rice": 5,
+  "cropNote": "চিংড়ি ও ধান",
+  "industry": 3,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "সুন্দরবন উপকূল",
+  "geoIcon": "🐯",
+  "neighbors": [
+   "Gopalganj",
+   "Khulna",
+   "Narail",
+   "Pirojpur"
+  ]
  },
  {
   "name": "Manikganj",
@@ -722,7 +1463,23 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/তাঁত",
   "gold": 2,
-  "desc": "ঢাকার পাশে কৃষি ও তাঁতের জেলা।"
+  "desc": "ঢাকার পাশে কৃষি ও তাঁতের জেলা।",
+  "flood": 9,
+  "floodPct": null,
+  "rice": 6,
+  "cropNote": "ধান ও সবজি",
+  "industry": 3,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "যমুনা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Dhaka",
+   "Pabna",
+   "Rajbari",
+   "Tangail"
+  ]
  },
  {
   "name": "Thakurgaon",
@@ -738,7 +1495,21 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/চিনিকল",
   "gold": 2,
-  "desc": "উত্তরের প্রান্তিক কৃষি জেলা; চিনিকল আছে।"
+  "desc": "উত্তরের প্রান্তিক কৃষি জেলা; চিনিকল আছে।",
+  "flood": 4,
+  "floodPct": null,
+  "rice": 8,
+  "cropNote": "ধান ও আখ",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "হিমালয় পাদভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Dinajpur",
+   "Panchagarh"
+  ]
  },
  {
   "name": "Sherpur",
@@ -754,7 +1525,21 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/পাহাড়",
   "gold": 2,
-  "desc": "গারো পাহাড়ের পাদদেশে কৃষির জেলা।"
+  "desc": "গারো পাহাড়ের পাদদেশে কৃষির জেলা।",
+  "flood": 8,
+  "floodPct": null,
+  "rice": 8,
+  "cropNote": "ধান ও সবজি",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "গারো পাহাড়ের পাদদেশ",
+  "geoIcon": "⛰️",
+  "neighbors": [
+   "Jamalpur",
+   "Mymensingh"
+  ]
  },
  {
   "name": "Lalmonirhat",
@@ -770,7 +1555,22 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/তামাক",
   "gold": 2,
-  "desc": "তিস্তার তীরে কৃষি ও তামাকের জেলা।"
+  "desc": "তিস্তার তীরে কৃষি ও তামাকের জেলা।",
+  "flood": 9,
+  "floodPct": null,
+  "rice": 7,
+  "cropNote": "ধান ও তামাক",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "তিস্তা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Kurigram",
+   "Nilphamari",
+   "Rangpur"
+  ]
  },
  {
   "name": "Gopalganj",
@@ -786,7 +1586,24 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/মৎস্য",
   "gold": 2,
-  "desc": "বিলাঞ্চলের মৎস্য ও কৃষির জেলা।"
+  "desc": "বিলাঞ্চলের মৎস্য ও কৃষির জেলা।",
+  "flood": 8,
+  "floodPct": null,
+  "rice": 6,
+  "cropNote": "ধান ও মাছ",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "বিলাঞ্চল",
+  "geoIcon": "💧",
+  "neighbors": [
+   "Bagerhat",
+   "Barishal",
+   "Faridpur",
+   "Madaripur",
+   "Narail"
+  ]
  },
  {
   "name": "Shariatpur",
@@ -802,7 +1619,22 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/প্রবাসী",
   "gold": 2,
-  "desc": "পদ্মার তীরে কৃষি ও প্রবাসী আয়ের জেলা।"
+  "desc": "পদ্মার তীরে কৃষি ও প্রবাসী আয়ের জেলা।",
+  "flood": 9,
+  "floodPct": null,
+  "rice": 5,
+  "cropNote": "ধান ও পাট",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "পদ্মা চরাঞ্চল",
+  "geoIcon": "🏝️",
+  "neighbors": [
+   "Barishal",
+   "Madaripur",
+   "Munshiganj"
+  ]
  },
  {
   "name": "Madaripur",
@@ -818,7 +1650,23 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "কৃষি",
   "gold": 2,
-  "desc": "আড়িয়াল খাঁর তীরের কৃষি জেলা।"
+  "desc": "আড়িয়াল খাঁর তীরের কৃষি জেলা।",
+  "flood": 9,
+  "floodPct": null,
+  "rice": 6,
+  "cropNote": "ধান ও পাট",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "আড়িয়াল খাঁ প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Barishal",
+   "Faridpur",
+   "Gopalganj",
+   "Shariatpur"
+  ]
  },
  {
   "name": "Chuadanga",
@@ -834,7 +1682,22 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/ভুট্টা",
   "gold": 2,
-  "desc": "ভুট্টা ও কৃষির সীমান্ত জেলা।"
+  "desc": "ভুট্টা ও কৃষির সীমান্ত জেলা।",
+  "flood": 4,
+  "floodPct": null,
+  "rice": 7,
+  "cropNote": "ভুট্টা ও ধান",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "গঙ্গা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Jhenaidah",
+   "Kushtia",
+   "Meherpur"
+  ]
  },
  {
   "name": "Pirojpur",
@@ -850,7 +1713,23 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "কৃষি/পেয়ারা",
   "gold": 2,
-  "desc": "পেয়ারা বাগান ও নদীর জেলা; সাক্ষরতায় দেশের শীর্ষে।"
+  "desc": "পেয়ারা বাগান ও নদীর জেলা; সাক্ষরতায় দেশের শীর্ষে।",
+  "flood": 8,
+  "floodPct": null,
+  "rice": 5,
+  "cropNote": "পেয়ারা ও ধান",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "উপকূলীয় নদীঅঞ্চল",
+  "geoIcon": "🚣",
+  "neighbors": [
+   "Bagerhat",
+   "Barguna",
+   "Barishal",
+   "Jhalokati"
+  ]
  },
  {
   "name": "Rajbari",
@@ -866,7 +1745,25 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি",
   "gold": 2,
-  "desc": "পদ্মার তীরে কৃষি ও রেল ঐতিহ্যের জেলা।"
+  "desc": "পদ্মার তীরে কৃষি ও রেল ঐতিহ্যের জেলা।",
+  "flood": 8,
+  "floodPct": null,
+  "rice": 6,
+  "cropNote": "ধান ও পাট",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "পদ্মা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Faridpur",
+   "Jhenaidah",
+   "Kushtia",
+   "Magura",
+   "Manikganj",
+   "Pabna"
+  ]
  },
  {
   "name": "Panchagarh",
@@ -882,7 +1779,21 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "চা/কৃষি",
   "gold": 2,
-  "desc": "তেঁতুলিয়া ও সমতলের চা-বাগানের জেলা।"
+  "desc": "তেঁতুলিয়া ও সমতলের চা-বাগানের জেলা।",
+  "flood": 4,
+  "floodPct": null,
+  "rice": 6,
+  "cropNote": "চা ও ধান",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "হিমালয় পাদভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Nilphamari",
+   "Thakurgaon"
+  ]
  },
  {
   "name": "Magura",
@@ -898,7 +1809,24 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি",
   "gold": 2,
-  "desc": "দক্ষিণ-পশ্চিমের ছোট কৃষি জেলা।"
+  "desc": "দক্ষিণ-পশ্চিমের ছোট কৃষি জেলা।",
+  "flood": 6,
+  "floodPct": null,
+  "rice": 6,
+  "cropNote": "ধান ও পাট",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "গঙ্গা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Faridpur",
+   "Jashore",
+   "Jhenaidah",
+   "Narail",
+   "Rajbari"
+  ]
  },
  {
   "name": "Barguna",
@@ -914,7 +1842,23 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "উপকূল/মৎস্য",
   "gold": 2,
-  "desc": "বঙ্গোপসাগরের তীরে মৎস্য ও কৃষির জেলা।"
+  "desc": "বঙ্গোপসাগরের তীরে মৎস্য ও কৃষির জেলা।",
+  "flood": 8,
+  "floodPct": null,
+  "rice": 5,
+  "cropNote": "ধান ও মৎস্য",
+  "industry": 1,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "সমুদ্র উপকূল",
+  "geoIcon": "🏖️",
+  "neighbors": [
+   "Barishal",
+   "Jhalokati",
+   "Patuakhali",
+   "Pirojpur"
+  ]
  },
  {
   "name": "Joypurhat",
@@ -930,7 +1874,23 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/চিনিকল",
   "gold": 2,
-  "desc": "চিনিকল ও কৃষির ছোট জেলা।"
+  "desc": "চিনিকল ও কৃষির ছোট জেলা।",
+  "flood": 4,
+  "floodPct": null,
+  "rice": 7,
+  "cropNote": "ধান ও আখ",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "বরেন্দ্রের প্রান্ত",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Bogura",
+   "Dinajpur",
+   "Gaibandha",
+   "Naogaon"
+  ]
  },
  {
   "name": "Narail",
@@ -946,7 +1906,25 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "কৃষি/মৎস্য",
   "gold": 2,
-  "desc": "চিত্রা নদীর তীরে কৃষি ও মৎস্যের জেলা।"
+  "desc": "চিত্রা নদীর তীরে কৃষি ও মৎস্যের জেলা।",
+  "flood": 6,
+  "floodPct": null,
+  "rice": 5,
+  "cropNote": "ধান ও মাছ",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "নদী প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Bagerhat",
+   "Faridpur",
+   "Gopalganj",
+   "Jashore",
+   "Khulna",
+   "Magura"
+  ]
  },
  {
   "name": "Khagrachhari",
@@ -962,7 +1940,21 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "পাহাড়/আনারস",
   "gold": 1,
-  "desc": "পার্বত্য জেলা; আনারস ও পাহাড়ি কৃষি।"
+  "desc": "পার্বত্য জেলা; আনারস ও পাহাড়ি কৃষি।",
+  "flood": 3,
+  "floodPct": null,
+  "rice": 2,
+  "cropNote": "আনারস ও পাহাড়ি ফসল",
+  "industry": 1,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "পার্বত্য অঞ্চল",
+  "geoIcon": "⛰️",
+  "neighbors": [
+   "Chattogram",
+   "Rangamati"
+  ]
  },
  {
   "name": "Meherpur",
@@ -978,7 +1970,21 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "কৃষি/ইতিহাস",
   "gold": 2,
-  "desc": "মুজিবনগর সরকারের ঐতিহাসিক জেলা।"
+  "desc": "মুজিবনগর সরকারের ঐতিহাসিক জেলা।",
+  "flood": 3,
+  "floodPct": null,
+  "rice": 7,
+  "cropNote": "ধান ও সবজি (খাদ্য উদ্বৃত্ত জেলা)",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "গঙ্গা প্লাবনভূমি",
+  "geoIcon": "🌾",
+  "neighbors": [
+   "Chuadanga",
+   "Kushtia"
+  ]
  },
  {
   "name": "Jhalokati",
@@ -994,7 +2000,22 @@ const DISTRICTS = [
   "povApprox": false,
   "type": "নদী/কৃষি",
   "gold": 2,
-  "desc": "নদী-খালের জেলা; সাক্ষরতায় এগিয়ে।"
+  "desc": "নদী-খালের জেলা; সাক্ষরতায় এগিয়ে।",
+  "flood": 8,
+  "floodPct": null,
+  "rice": 5,
+  "cropNote": "ধান ও পেয়ারা",
+  "industry": 2,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "নদী-খালের জাল",
+  "geoIcon": "🚣",
+  "neighbors": [
+   "Barguna",
+   "Barishal",
+   "Pirojpur"
+  ]
  },
  {
   "name": "Rangamati",
@@ -1010,7 +2031,22 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "পাহাড়/হ্রদ",
   "gold": 1,
-  "desc": "কাপ্তাই হ্রদ ও পাহাড়ের পার্বত্য জেলা।"
+  "desc": "কাপ্তাই হ্রদ ও পাহাড়ের পার্বত্য জেলা।",
+  "flood": 3,
+  "floodPct": null,
+  "rice": 2,
+  "cropNote": "আনারস ও পাহাড়ি ফসল",
+  "industry": 1,
+  "garments": null,
+  "eduUni": 1,
+  "eduNote": "",
+  "geoType": "পার্বত্য ও হ্রদ",
+  "geoIcon": "⛰️",
+  "neighbors": [
+   "Bandarban",
+   "Chattogram",
+   "Khagrachhari"
+  ]
  },
  {
   "name": "Bandarban",
@@ -1026,6 +2062,21 @@ const DISTRICTS = [
   "povApprox": true,
   "type": "পাহাড়/পর্যটন",
   "gold": 1,
-  "desc": "দেশের সর্বোচ্চ শৃঙ্গের পাহাড়ি জেলা; পর্যটন।"
+  "desc": "দেশের সর্বোচ্চ শৃঙ্গের পাহাড়ি জেলা; পর্যটন।",
+  "flood": 3,
+  "floodPct": null,
+  "rice": 2,
+  "cropNote": "আদা, হলুদ ও পাহাড়ি ফসল",
+  "industry": 1,
+  "garments": null,
+  "eduUni": 0,
+  "eduNote": "",
+  "geoType": "পার্বত্য অঞ্চল",
+  "geoIcon": "⛰️",
+  "neighbors": [
+   "Chattogram",
+   "Cox's Bazar",
+   "Rangamati"
+  ]
  }
 ];
