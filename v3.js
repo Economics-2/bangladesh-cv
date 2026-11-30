@@ -488,6 +488,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }, 500);
   // PWA সার্ভিস ওয়ার্কার
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register("sw.js")
+      .then((reg) => { reg.update().catch(() => {}); })
+      .catch(() => {});
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController || refreshing) return;
+      refreshing = true;
+      location.reload();
+    });
   }
 });

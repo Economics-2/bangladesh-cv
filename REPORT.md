@@ -194,3 +194,13 @@ Karpathy-র usaciv-এর ধাঁচে বাংলাদেশের ৬৪
 - `favicon-32x32.png` ও `icon-192.png` লাইভে 404 ছিল (ফাইল সার্ভারে নেই) — PNG আইকন লিংক দুটি সরানো, `apple-touch-icon` ও `msapplication-TileImage` এখন `favicon.svg`-তে।
 - হেডারে "📱 অ্যাপ ইনস্টল করুন" বাটন যোগ (আগের পরিকল্পনা অনুযায়ী)।
 - ব্যবহারকারী চাইলে GitHub ওয়েব UI দিয়ে `icon-192.png`/`icon-512.png` আপলোড করলে (og-banner.png-এর মতো) manifest ও head-এ PNG আইকন ফিরিয়ে আনা যাবে — ফাইল দুটি লোকালে তৈরি আছে।
+
+## "This site can't be reached" (ERR_FAILED) ফিক্স — 2026-11-30
+- লক্ষণ: ফোনের Chrome-এ `https://bangladesh-civ.vercel.app/index.html` খুললে ERR_FAILED। সার্ভার পক্ষে যাচাই: `/` 200, `/index.html` 308 রিডাইরেক্ট → `/`, `sw.js` 200 — সাইট চালু ছিল।
+- মূল কারণ: `vercel.json`-এ `cleanUrls: true` থাকায় `/index.html` রিডাইরেক্ট হতো; পুরোনো সার্ভিস ওয়ার্কার (v6) নেভিগেশনে ক্যাশ-ফার্স্ট ছিল এবং রিডাইরেক্ট-হওয়া রেসপন্স ক্যাশে রেখে নেভিগেশনে ফিরিয়ে দিত — Chrome রিডাইরেক্টেড রেসপন্স দিয়ে নেভিগেশন পূরণ করতে পারে না, ফলে ERR_FAILED। PWA `start_url` ছিল `./index.html`, তাই ইনস্টল করা অ্যাপ/বুকমার্ক সরাসরি ওই রিডাইরেক্টেড URL-এই যেত।
+- সমাধান:
+  - `vercel.json`: `cleanUrls: false` — `/index.html` এখন সরাসরি 200, কোনো রিডাইরেক্ট নয় (সিকিউরিটি হেডার ও `sw.js` no-cache অপরিবর্তিত)।
+  - `sw.js` v7: নেভিগেশনে নেটওয়ার্ক-ফার্স্ট, ব্যর্থ হলেই ক্যাশ ফলব্যাক (কখনো undefined নয়); সফল নেভিগেশন `./index.html` কী-তে ক্যাশ হয়; activate-এ পুরোনো সব ক্যাশ মুছে `clients.claim()`; `skipWaiting` আগের মতোই। Precache তালিকার সব ফাইল লাইভে 200 যাচাই করা (install `Promise.allSettled` ব্যবহার করে, একটি ফাইল মিস হলেও install ভাঙে না)।
+  - `manifest.json`: `start_url` `./index.html` → `./` (Vercel-এ `/`, GitHub Pages মিররে `/bangladesh-cv/` — দুটোতেই সঠিক), `scope: ./`।
+  - `v3.js`: SW রেজিস্ট্রেশনের পর `registration.update()` — ফোন দ্রুত নতুন SW পায়; নতুন SW কন্ট্রোল নিলে (আগে কন্ট্রোলার থাকলেই) একবার অটো-রিলোড।
+- ব্যবহারকারীর ফোনে এখনো আটকে থাকলে: `https://bangladesh-civ.vercel.app/` (`/index.html` ছাড়া) খুলুন; তাতেও না হলে Chrome ⋮ → Settings → Site settings → bangladesh-civ.vercel.app → Clear & reset, তারপর আবার খুলুন।
