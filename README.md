@@ -2,6 +2,10 @@
 
 বাংলাদেশের ৬৪ জেলার আসল সরকারি ডেটা দিয়ে বানানো Civilization-ধাঁচের ইন্টার‌্যাক্টিভ মানচিত্র — Andrej Karpathy-র [usaciv](https://karpathy.ai/usaciv/)-এর অনুপ্রেরণায়, বাংলাদেশের সংস্করণ। শিক্ষামূলক প্রোটোটাইপ (MH Academy)।
 
+**🌐 লাইভ সাইট: https://bangladesh-civ.vercel.app/** — ফ্রি, ইনস্টল ছাড়াই ফোনে চলে।
+
+> **English summary:** Bangladesh Civ is a free, open-source, interactive educational knowledge repository of Bangladesh — all 64 districts and 495 upazilas with 11 data lenses (population, literacy, poverty, rivers, wonders and more), district quizzes and printable profiles. Bengali-first and mobile-first, built for students and teachers. Live: https://bangladesh-civ.vercel.app/ · License: MIT (code), CC BY 4.0 (educational content/data) — see [LICENSE](LICENSE). Contributions welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## কী আছে
 
 - **আসল জেলা মানচিত্র** — BBS জেলা সীমানার GeoJSON থেকে SVG কোরোপ্লেথ (সরলীকৃত)
@@ -104,3 +108,13 @@
 - `geo.js` — সরলীকৃত জেলা সীমানা (SVG পাথের জন্য)
 - `upazila.js` — সরলীকৃত উপজেলা সীমানা + বাংলা নাম + GIS আয়তন (জেলা অনুযায়ী, লেজি-লোড)
 - `manifest.json`, `sw.js` — PWA (ইনস্টল + অফলাইন; আইকন SVG — PNG আইকন `icon-192.png`/`icon-512.png` লোকালে আছে, GitHub ওয়েব UI দিয়ে আপলোড করলে PNG আইকনও চালু হবে)
+
+## লাইসেন্স (License)
+
+- **কোড:** [MIT License](LICENSE) — Copyright (c) 2026 Md. Monjurul Haque
+- **শিক্ষামূলক কনটেন্ট ও সংকলিত ডেটা:** CC BY 4.0 (কৃতিত্বসহ ব্যবহার করা যাবে)
+- মূল ডেটার উৎস (BBS, UN OCHA COD-AB ইত্যাদি) তাদের নিজ নিজ শর্তের অধীন; উৎসের বিবরণ উপরের "ডেটার উৎস ও সততা নোট" অংশে আছে।
+
+## অবদান রাখুন (Contributing)
+
+জেলা/উপজেলার তথ্য সংশোধন, বাগ রিপোর্ট, অনুবাদ বা কোড — সব ধরনের অবদান স্বাগতম। শুরু করতে [CONTRIBUTING.md](CONTRIBUTING.md) দেখুন অথবা [Issues](https://github.com/Economics-2/bangladesh-cv/issues) থেকে একটি কাজ বেছে নিন। তথ্য সংশোধনের ক্ষেত্রে উৎস (BBS/সরকারি প্রকাশনা) উল্লেখ করুন; আনুমানিক মান `~` দিয়ে চিহ্নিত রাখুন।
