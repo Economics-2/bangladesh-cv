@@ -607,3 +607,104 @@ body.light .zoom-ctl button { background: rgba(255,255,255,.92); }
   .detail-card { padding: 14px; }
 }
 @media print { .bottom-nav, .install-banner, .zoom-ctl, .dotd-card { display: none !important; } }
+/* ===== বাংলাদেশ Civ v5 — data.js v3 ইনফো ব্লক ও তুলনা স্টাইল ===== */
+.v5-info-block {
+  margin: 12px 0 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.v5-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.v5-ic {
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.v5-k {
+  font-size: 0.76rem;
+  color: #f0d47a;
+  font-weight: 600;
+}
+.v5-v {
+  color: inherit;
+  opacity: 0.94;
+}
+.v5-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+}
+.v5-tag {
+  font-size: 0.78rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #f0d47a;
+  font-weight: 600;
+}
+.v5-dotd-fam {
+  font-size: 0.82rem;
+  color: #f0d47a;
+  margin-top: 3px;
+}
+.v5-cmp-extra {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.v5-cmp-extra h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #f0d47a;
+}
+.v5-cmp-item {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  margin-bottom: 8px;
+}
+.v5-cmp-lbl {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #f0d47a;
+  margin-bottom: 4px;
+}
+.v5-cmp-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+@media (max-width: 640px) {
+  .v5-cmp-cols { grid-template-columns: 1fr; gap: 4px; }
+}
+body.light .v5-info-block,
+body.light .v5-cmp-item {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(180, 130, 15, 0.3);
+}
+body.light .v5-k,
+body.light .v5-tag,
+body.light .v5-dotd-fam,
+body.light .v5-cmp-extra h3,
+body.light .v5-cmp-lbl {
+  color: #9a6b00;
+}
+body.light .v5-tags {
+  border-top-color: rgba(15, 23, 42, 0.12);
+}
+
