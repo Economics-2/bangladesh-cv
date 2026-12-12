@@ -1,5 +1,5 @@
 /* বাংলাদেশ Civ — সার্ভিস ওয়ার্কার (অফলাইন ক্যাশ) v7 */
-const CACHE = "bdciv-v8";
+const CACHE = "bdciv-v9";
 const ASSETS = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const ASSETS = [
   "./app.js",
   "./v3.js",
   "./v4.js",
+  "./v5.js",
   "./data.js",
   "./geo.js",
   "./upazila.js",
